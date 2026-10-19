@@ -13,17 +13,23 @@ const ThemeProviderContext = createContext<ThemeProviderState | undefined>(undef
 
 export function ThemeProvider({
   children,
-  defaultTheme = "dark",
+  defaultTheme = "light",
 }: {
   children: React.ReactNode;
   defaultTheme?: Theme;
 }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    // Check local storage if available during initial load (fallback to defaultTheme during SSR)
     if (typeof window !== "undefined") {
-      const savedTheme = window.localStorage.getItem("priya-theme") as Theme | null;
-      return savedTheme || defaultTheme;
+      try {
+        const savedTheme = window.localStorage.getItem("priya-theme") as Theme | null;
+        if (savedTheme === "dark" || savedTheme === "light") {
+          return savedTheme;
+        }
+      } catch {
+        // Storage access may be restricted
+      }
     }
+    // Default to Light Mode for every first-time visitor
     return defaultTheme;
   });
 
@@ -31,7 +37,11 @@ export function ThemeProvider({
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    window.localStorage.setItem("priya-theme", theme);
+    try {
+      window.localStorage.setItem("priya-theme", theme);
+    } catch {
+      // Storage access may be restricted
+    }
   }, [theme]);
 
   const setTheme = (newTheme: Theme) => {

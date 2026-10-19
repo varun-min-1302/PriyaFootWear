@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, LayoutGrid, Heart, User, Phone } from "lucide-react";
+import { Home, LayoutGrid, Heart, Phone } from "lucide-react";
 import { useCustomerExperience } from "@/context/CustomerExperienceContext";
 
 export default function MobileBottomNav() {

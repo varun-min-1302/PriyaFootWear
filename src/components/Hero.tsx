@@ -62,37 +62,37 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           
           {/* Main Hero Card (Large Left Panel - 8 cols on desktop) */}
-          <div className="lg:col-span-8 bg-[#EFECE6] dark:bg-[#1C1B1A] border border-border/80 rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden flex flex-col justify-between min-h-[460px] sm:min-h-[520px] group">
+          <div className="lg:col-span-8 bg-[#EFECE6] dark:bg-[#1C1B1A] border border-border/80 rounded-3xl p-6 sm:p-8 lg:p-12 relative overflow-hidden flex flex-col justify-between min-h-[460px] sm:min-h-[500px] lg:min-h-[520px] group">
             
             {/* Top Text Content */}
-            <div className="relative z-10 max-w-sm sm:max-w-md space-y-3 sm:space-y-4">
-              <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground">
+            <div className="relative z-10 max-w-sm sm:max-w-md space-y-2.5 sm:space-y-4">
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground block">
                 {active.tagline}
               </span>
               
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.id}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.4 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35 }}
                 >
-                  <h1 className="font-serif font-bold text-4xl sm:text-5xl md:text-6xl text-foreground tracking-tight leading-[1.08]">
+                  <h1 className="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-foreground tracking-tight leading-[1.1]">
                     {active.title1} <br />
                     <span className="italic font-normal">{active.title2}</span>
                   </h1>
                 </motion.div>
               </AnimatePresence>
 
-              <p className="text-sm sm:text-base text-muted-foreground font-sans font-medium leading-relaxed pt-1">
+              <p className="text-xs sm:text-sm md:text-base text-muted-foreground font-sans font-medium leading-relaxed pt-0.5">
                 {active.desc}
               </p>
 
-              <div className="pt-4">
+              <div className="pt-2 sm:pt-4">
                 <Link
                   href={active.href}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-foreground text-background hover:bg-foreground/85 font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-md hover:translate-x-0.5 active:scale-95"
+                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-foreground text-background hover:bg-foreground/85 font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-md hover:translate-x-0.5 active:scale-95"
                 >
                   <span>Shop Now</span>
                   <ArrowRight className="h-4 w-4" />
@@ -100,31 +100,15 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Slide Indicators on bottom left */}
-            <div className="relative z-10 flex items-center gap-2 pt-6 sm:pt-0">
-              {HERO_SLIDES.map((slide, i) => (
-                <button
-                  key={slide.id}
-                  onClick={() => setCurrentSlide(i)}
-                  className={`h-1.5 transition-all duration-300 rounded-full ${
-                    currentSlide === i
-                      ? "w-8 bg-foreground"
-                      : "w-2 bg-foreground/25 hover:bg-foreground/50"
-                  }`}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
-            </div>
-
-            {/* Dominant Footwear Imagery (Angled & Floating like Reference) */}
-            <div className="absolute right-[-10%] sm:right-[-4%] md:right-0 bottom-[-15px] sm:bottom-0 w-[60%] sm:w-[55%] md:w-[52%] h-[65%] sm:h-[80%] pointer-events-none select-none">
+            {/* Dominant Footwear Imagery (Responsive: Dedicated Showcase on Mobile, Floating Asymmetric on Desktop) */}
+            <div className="relative lg:absolute w-full h-48 sm:h-56 md:h-64 lg:w-[48%] lg:h-[82%] lg:right-3 lg:bottom-3 xl:right-6 xl:bottom-5 my-4 lg:my-0 flex items-center justify-center lg:justify-end pointer-events-none select-none z-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.id}
-                  initial={{ opacity: 0, scale: 0.92, x: 20 }}
-                  animate={{ opacity: 1, scale: 1, x: 0 }}
-                  exit={{ opacity: 0, scale: 0.94, x: -20 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  initial={{ opacity: 0, scale: 0.94, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -10 }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
                   className="w-full h-full relative"
                 >
                   <Image
@@ -132,11 +116,27 @@ export default function Hero() {
                     alt={`${active.title1} ${active.title2}`}
                     fill
                     priority
-                    sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 40vw"
-                    className="object-contain object-bottom drop-shadow-[0_15px_25px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_15px_25px_rgba(0,0,0,0.4)]"
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 60vw, 42vw"
+                    className="object-contain object-center lg:object-bottom-right drop-shadow-[0_12px_24px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_15px_30px_rgba(0,0,0,0.45)]"
                   />
                 </motion.div>
               </AnimatePresence>
+            </div>
+
+            {/* Slide Indicators on bottom left */}
+            <div className="relative z-20 flex items-center gap-2 pt-2 sm:pt-4 lg:pt-0">
+              {HERO_SLIDES.map((slide, i) => (
+                <button
+                  key={slide.id}
+                  onClick={() => setCurrentSlide(i)}
+                  className={`h-1.5 transition-all duration-300 rounded-full cursor-pointer ${
+                    currentSlide === i
+                      ? "w-8 bg-foreground"
+                      : "w-2 bg-foreground/25 hover:bg-foreground/50"
+                  }`}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
             </div>
           </div>
 
@@ -146,9 +146,9 @@ export default function Hero() {
             {/* Top Supporting Card: "For Every Occasion" */}
             <Link
               href="/products?category=Sandals"
-              className="flex-1 bg-[#E8E2D6] dark:bg-[#201F1D] border border-border/80 rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between group min-h-[220px] transition-all duration-300 hover:border-foreground/20 hover:shadow-sm"
+              className="flex-1 bg-[#E8E2D6] dark:bg-[#201F1D] border border-border/80 rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between group min-h-[200px] sm:min-h-[220px] transition-all duration-300 hover:border-foreground/20 hover:shadow-sm"
             >
-              <div className="relative z-10 space-y-1 max-w-[60%]">
+              <div className="relative z-10 space-y-1 max-w-[58%] sm:max-w-[60%]">
                 <span className="text-[10px] sm:text-xs font-serif italic text-muted-foreground block">
                   More than just Footwear
                 </span>
@@ -161,13 +161,13 @@ export default function Hero() {
               </div>
 
               {/* Product Photo */}
-              <div className="absolute right-[-10px] bottom-[-10px] w-[50%] h-[80%] pointer-events-none">
+              <div className="absolute right-2 bottom-2 sm:right-3 sm:bottom-3 w-[46%] sm:w-[48%] h-[78%] pointer-events-none">
                 <Image
                   src="/images/hero/amico-roman-brown-sandal-hero-transparent.png"
                   alt="Men's Formal & Casual Sandals"
                   fill
                   sizes="200px"
-                  className="object-contain object-bottom group-hover:scale-105 transition-transform duration-500 drop-shadow-md"
+                  className="object-contain object-bottom-right group-hover:scale-105 transition-transform duration-500 drop-shadow-md"
                 />
               </div>
             </Link>
@@ -175,9 +175,9 @@ export default function Hero() {
             {/* Bottom Supporting Card: "Move in Style" */}
             <Link
               href="/products?category=Slippers"
-              className="flex-1 bg-[#EDE5DD] dark:bg-[#22211F] border border-border/80 rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between group min-h-[220px] transition-all duration-300 hover:border-foreground/20 hover:shadow-sm"
+              className="flex-1 bg-[#EDE5DD] dark:bg-[#22211F] border border-border/80 rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between group min-h-[200px] sm:min-h-[220px] transition-all duration-300 hover:border-foreground/20 hover:shadow-sm"
             >
-              <div className="relative z-10 space-y-1 max-w-[60%]">
+              <div className="relative z-10 space-y-1 max-w-[58%] sm:max-w-[60%]">
                 <span className="text-[10px] sm:text-xs font-serif italic text-muted-foreground block">
                   All-Day Ease
                 </span>
@@ -190,13 +190,13 @@ export default function Hero() {
               </div>
 
               {/* Product Photo */}
-              <div className="absolute right-[-10px] bottom-[-10px] w-[50%] h-[80%] pointer-events-none">
+              <div className="absolute right-2 bottom-2 sm:right-3 sm:bottom-3 w-[46%] sm:w-[48%] h-[78%] pointer-events-none">
                 <Image
                   src="/images/hero/stanfield-eva-flip-flop-black-hero-transparent.png"
                   alt="Lightweight Comfort Slippers"
                   fill
                   sizes="200px"
-                  className="object-contain object-bottom group-hover:scale-105 transition-transform duration-500 drop-shadow-md"
+                  className="object-contain object-bottom-right group-hover:scale-105 transition-transform duration-500 drop-shadow-md"
                 />
               </div>
             </Link>

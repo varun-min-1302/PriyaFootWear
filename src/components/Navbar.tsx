@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "@/components/ThemeProvider";
 import { useCustomerExperience } from "@/context/CustomerExperienceContext";
-import { Search, Heart, Scale, User, Sun, Moon, Menu, X, ArrowRight, Phone } from "lucide-react";
+import { Search, Heart, Scale, Sun, Moon, Menu, X, ArrowRight, Phone } from "lucide-react";
 import Image from "next/image";
 import NaturalSearchBar from "@/components/NaturalSearchBar";
 
@@ -136,16 +136,6 @@ export default function Navbar() {
                   {compareList.length}
                 </span>
               )}
-            </Link>
-
-            {/* Admin / Account Icon */}
-            <Link
-              href="/admin"
-              className="p-2 rounded-full text-foreground hover:text-foreground/70 hover:bg-secondary/80 transition-colors"
-              aria-label="Admin Dashboard"
-              title="Admin Portal"
-            >
-              <User className="h-4.5 w-4.5" />
             </Link>
 
             {/* Theme Toggle */}
