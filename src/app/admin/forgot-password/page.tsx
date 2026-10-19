@@ -56,46 +56,39 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center relative overflow-hidden px-4 py-12">
-      {/* Background ambient glows matching the website design */}
-      <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-accent/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-accent/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md relative z-10">
         {/* Brand Header */}
-        <div className="flex flex-col items-center text-center mb-10 space-y-4">
-          <div className="w-16 h-16 rounded-full bg-neutral-900 border border-accent/30 flex items-center justify-center p-3 shadow-lg shadow-accent/5">
+        <div className="flex flex-col items-center text-center mb-8 space-y-3">
+          <div className="w-16 h-16 rounded-2xl bg-white border border-border flex items-center justify-center p-2 shadow-xs">
             <Image
-              src="/images/logo.svg"
+              src="/images/logo.png"
               alt="Priya Foot Wear"
-              width={40}
-              height={40}
-              className="w-auto h-auto"
+              width={120}
+              height={80}
+              className="w-auto h-auto max-h-12 object-contain"
             />
           </div>
-          <div className="space-y-1.5">
-            <span className="text-xs font-extrabold tracking-[0.3em] uppercase text-accent">
+          <div className="space-y-1">
+            <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-muted-foreground">
               Staff Security Recovery
             </span>
-            <h1 className="text-2xl font-display font-bold uppercase tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">
               Forgot Password
             </h1>
-            <p className="text-[11px] text-muted-foreground font-medium max-w-sm">
+            <p className="text-xs text-muted-foreground font-medium max-w-sm">
               Enter your registered administrator email address to receive password reset instructions.
             </p>
           </div>
         </div>
 
         {/* Card Form */}
-        <div className="bg-card/60 backdrop-blur-xl border border-accent/20 rounded-2xl p-8 shadow-2xl shadow-black/10 dark:shadow-black/80 relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-80" />
-
+        <div className="bg-card border border-border/80 rounded-2xl p-7 sm:p-9 shadow-xs relative overflow-hidden">
           {submitted ? (
             <div className="space-y-6">
-              <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-medium space-y-2">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <div className="p-4 rounded-xl bg-[#EAF5EC] border border-[#2E7D32]/20 text-[#2E7D32] text-xs font-medium space-y-2">
+                <div className="flex items-center gap-2 font-bold text-sm text-[#2E7D32]">
+                  <CheckCircle2 className="h-4.5 w-4.5 shrink-0" />
                   <span>Check Your Inbox</span>
                 </div>
                 <p className="leading-relaxed">
@@ -114,26 +107,26 @@ export default function ForgotPasswordPage() {
                     setEmailInput("");
                     setErrorMessage("");
                   }}
-                  className="w-full py-3.5 rounded-xl border border-border text-foreground font-bold text-xs uppercase tracking-widest hover:bg-muted/40 transition-all duration-300 cursor-pointer"
+                  className="w-full py-3.5 rounded-xl border border-border text-foreground font-semibold text-xs uppercase tracking-wider hover:bg-secondary transition-all duration-200 cursor-pointer"
                 >
                   Try Another Email
                 </button>
                 <Link
                   href="/admin"
-                  className="w-full py-3.5 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 text-center cursor-pointer shadow-md"
+                  className="w-full py-3.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 text-center cursor-pointer shadow-xs"
                 >
                   Return to Admin Login
                 </Link>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-muted-foreground block">
+                <label htmlFor="email" className="text-xs font-semibold text-foreground block">
                   Registered Email Address
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
                     <Mail className="h-4 w-4" />
                   </div>
                   <input
@@ -144,7 +137,7 @@ export default function ForgotPasswordPage() {
                     placeholder="admin@example.com or 10-digit number"
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3.5 bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 rounded-xl text-sm placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 text-foreground transition-all duration-300 font-semibold"
+                    className="w-full pl-11 pr-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm placeholder-muted-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground transition-all duration-200 font-medium"
                   />
                 </div>
                 <p className="text-[11px] text-muted-foreground">
@@ -162,7 +155,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-accent/10 hover:shadow-lg hover:shadow-accent/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider transition-all duration-200 shadow-xs active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {isLoading ? (
                   <>
@@ -181,10 +174,10 @@ export default function ForgotPasswordPage() {
         </div>
 
         {/* Back navigation */}
-        <div className="flex justify-center mt-8">
+        <div className="flex justify-center mt-6">
           <Link
             href="/admin"
-            className="text-neutral-500 hover:text-accent text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 flex items-center gap-1.5"
+            className="text-muted-foreground hover:text-foreground text-xs font-semibold transition-colors duration-200 flex items-center gap-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Admin Login

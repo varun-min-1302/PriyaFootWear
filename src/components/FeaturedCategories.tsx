@@ -17,100 +17,88 @@ interface FeaturedCategoriesProps {
   categories?: CategoryItem[];
 }
 
-const fallbackCategories: CategoryItem[] = [
-  {
-    name: "Sandals Collection",
-    slug: "Sandals",
-    image: "https://www.walkaroo.in/cdn/shop/files/1_da1c04d0-5b48-497e-ad13-cc6a5ab8e28d.jpg",
-    count: 16,
-    description: "Premium strapping sandals, roman designs, and daily comfort soles.",
-  },
-  {
-    name: "Slippers & Flip-Flops",
-    slug: "Slippers",
-    image: "https://m.media-amazon.com/images/I/61m5xdwZ1WL._AC_UY1000_.jpg",
-    count: 17,
-    description: "Lightweight double-density EVA flip-flops and comfort slides.",
-  },
-];
-
 export default function FeaturedCategories({ categories }: FeaturedCategoriesProps) {
-  const displayCategories = categories && categories.length > 0 ? categories : fallbackCategories;
+  // Filter out any categories without valid products
+  const displayCategories = (categories || []).filter((c) => c.count > 0);
+
+  if (displayCategories.length === 0) {
+    return null;
+  }
 
   return (
-    <section className="py-24 bg-background relative overflow-hidden border-t border-border/20">
+    <section className="py-16 sm:py-20 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="space-y-3">
-            <span className="text-xs font-bold tracking-[0.25em] uppercase text-accent">
-              Curated Collections
-            </span>
-            <h2 className="text-fluid-h2 font-display font-black tracking-tight">
-              Featured Categories
+        
+        {/* Section Header Matching Reference */}
+        <div className="flex items-end justify-between mb-8 sm:mb-10">
+          <div>
+            <h2 className="font-serif font-bold text-2xl sm:text-3xl text-foreground tracking-tight">
+              Shop by Category
             </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              Explore our collections
+            </p>
           </div>
+
           <Link
             href="/products"
-            className="group inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors duration-300"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-foreground hover:text-accent transition-colors group"
           >
-            Explore All Footwear
-            <ArrowRight className="h-4 w-4 group-hover:translate-x-1.5 transition-transform duration-300" />
+            <span>View All</span>
+            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        {/* Categories Grid (Dynamically adapts to number of categories) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
-          {displayCategories.map((cat, idx) => (
-            <motion.div
-              key={cat.slug}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-            >
-              <Link
-                href={`/products?category=${encodeURIComponent(cat.slug)}`}
-                className="group relative flex flex-col justify-end aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-border/40 hover:border-accent/40 hover:shadow-xl dark:hover:shadow-accent/5 transition-all duration-300 block"
+        {/* Category Cards Grid (4 columns on desktop, 2 columns on mobile) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          {displayCategories.map((cat, idx) => {
+            // Clean up name: "Sandals Collection" -> "Sandals", "Slippers & Flip-Flops" -> "Slippers"
+            const shortName = cat.slug;
+
+            return (
+              <motion.div
+                key={cat.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
               >
-                {/* Background Image */}
-                <div className="absolute inset-4 md:inset-6">
-                  <Image
-                    src={cat.image || "/placeholder.jpg"}
-                    alt={cat.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-contain group-hover:scale-105 transition-all duration-700 opacity-90 group-hover:opacity-100"
-                  />
-                </div>
-                
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-                
-                {/* Text Content */}
-                <div className="p-6 relative z-10 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display font-bold text-lg md:text-xl text-white group-hover:text-accent transition-colors duration-300">
-                      {cat.name}
-                    </h3>
-                    <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-white/20 text-white backdrop-blur-sm flex-shrink-0">
-                      {cat.count} {cat.count === 1 ? 'Item' : 'Items'}
+                <Link
+                  href={`/products?category=${encodeURIComponent(cat.slug)}`}
+                  className="group flex flex-col bg-card border border-border/70 hover:border-foreground/30 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-md"
+                >
+                  {/* Category Image Container */}
+                  <div className="relative aspect-square w-full bg-[#F3F0EA] dark:bg-[#1E1D1B] overflow-hidden p-4 flex items-center justify-center">
+                    <Image
+                      src={cat.image || "/images/hero/slide-1-v3.png"}
+                      alt={cat.name}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="object-contain group-hover:scale-105 transition-transform duration-500 p-2"
+                    />
+                  </div>
+
+                  {/* Category Info */}
+                  <div className="p-3.5 sm:p-4.5 flex items-center justify-between">
+                    <div>
+                      <h3 className="font-serif font-bold text-base sm:text-lg text-foreground group-hover:text-accent transition-colors">
+                        {shortName}
+                      </h3>
+                      <span className="text-[11px] text-muted-foreground block mt-0.5">
+                        {cat.count} {cat.count === 1 ? "Product" : "Products"}
+                      </span>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-foreground group-hover:translate-x-1 transition-transform">
+                      Shop Now <ArrowRight className="h-3 w-3" />
                     </span>
                   </div>
-                  
-                  <p className="text-[11px] text-neutral-300 font-medium leading-relaxed line-clamp-2">
-                    {cat.description}
-                  </p>
-                  
-                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent pt-1 translate-y-1.5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                    Explore Collection
-                    <ArrowRight className="h-3 w-3" />
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
+
       </div>
     </section>
   );

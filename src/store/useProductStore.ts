@@ -1,17 +1,22 @@
 import { create } from "zustand";
 import { Product, FilterState, SortOption } from "@/types/product";
+import { parseSearchQuery } from "@/lib/search/queryParser";
+import { rankProducts } from "@/lib/search/relevanceRanker";
+import { ParsedSearchQuery } from "@/lib/search/types";
 
 interface ProductStore {
   // State
   products: Product[];
   filters: FilterState;
   sortOption: SortOption;
+  lastParsedIntent: ParsedSearchQuery | null;
   
   // Actions
   setProducts: (products: Product[]) => void;
   setFilters: (filters: Partial<FilterState>) => void;
   resetFilters: () => void;
   setSortOption: (sort: SortOption) => void;
+  clearSearchQuery: () => void;
   
   // Helpers
   getFilteredProducts: () => Product[];
@@ -31,19 +36,48 @@ export const useProductStore = create<ProductStore>((set, get) => ({
   products: [],
   filters: defaultFilters,
   sortOption: "featured",
+  lastParsedIntent: null,
 
   setProducts: (products) => {
     set({ products });
   },
 
   setFilters: (newFilters) => {
-    set((state) => ({
-      filters: { ...state.filters, ...newFilters },
-    }));
+    set((state) => {
+      let updatedIntent = state.lastParsedIntent;
+
+      // When searchQuery changes, parse natural language intent
+      if (newFilters.searchQuery !== undefined) {
+        if (newFilters.searchQuery.trim()) {
+          updatedIntent = parseSearchQuery(
+            newFilters.searchQuery,
+            state.lastParsedIntent
+          );
+        } else {
+          updatedIntent = null;
+        }
+      }
+
+      return {
+        filters: { ...state.filters, ...newFilters },
+        lastParsedIntent: updatedIntent,
+      };
+    });
   },
 
   resetFilters: () => {
-    set({ filters: defaultFilters });
+    set({
+      filters: defaultFilters,
+      lastParsedIntent: null,
+      sortOption: "featured",
+    });
+  },
+
+  clearSearchQuery: () => {
+    set((state) => ({
+      filters: { ...state.filters, searchQuery: "" },
+      lastParsedIntent: null,
+    }));
   },
 
   setSortOption: (sortOption) => {
@@ -51,20 +85,29 @@ export const useProductStore = create<ProductStore>((set, get) => ({
   },
 
   getFilteredProducts: () => {
-    const { products, filters, sortOption } = get();
-    
-    const result = products.filter((product) => {
-      if (filters.searchQuery) {
-        const query = filters.searchQuery.toLowerCase().trim();
-        const matchesName = product.name.toLowerCase().includes(query);
-        const matchesDesc = product.description.toLowerCase().includes(query);
-        const matchesId = product.id.toLowerCase().includes(query);
-        const matchesCategory = product.category.toLowerCase().includes(query);
-        if (!matchesName && !matchesDesc && !matchesId && !matchesCategory) {
-          return false;
-        }
-      }
+    const { products, filters, sortOption, lastParsedIntent } = get();
 
+    // 1. If there is a natural language search query, use the ranking engine
+    if (filters.searchQuery.trim()) {
+      const parsed = lastParsedIntent || parseSearchQuery(filters.searchQuery);
+
+      // Create hybrid intent: merge explicit sidebar filters if user manually selected them
+      const effectiveIntent: ParsedSearchQuery = {
+        ...parsed,
+        category: filters.category !== "All" ? filters.category : parsed.category,
+        color: filters.color !== "All" ? filters.color : parsed.color,
+        size: filters.size !== "All" ? filters.size : parsed.size,
+        minPrice: filters.priceRange[0] > 0 ? filters.priceRange[0] : parsed.minPrice,
+        maxPrice: filters.priceRange[1] < 5000 ? filters.priceRange[1] : parsed.maxPrice,
+        sortBy: sortOption !== "featured" ? sortOption : parsed.sortBy || sortOption,
+      };
+
+      const searchResult = rankProducts(products, effectiveIntent);
+      return searchResult.results.map((r) => r.product);
+    }
+
+    // 2. Standard filter logic when no natural search text is entered
+    const result = products.filter((product) => {
       if (filters.category !== "All" && product.category !== filters.category) {
         return false;
       }

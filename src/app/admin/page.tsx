@@ -419,45 +419,39 @@ export default function AdminDashboard() {
 
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen bg-background text-foreground flex items-center justify-center relative overflow-hidden px-4 py-12">
-        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-accent/5 rounded-full blur-[160px] pointer-events-none" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-accent/5 rounded-full blur-[160px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md relative z-10">
-          <div className="flex flex-col items-center text-center mb-10 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-neutral-900 border border-accent/30 flex items-center justify-center p-3 shadow-lg shadow-accent/5">
+          <div className="flex flex-col items-center text-center mb-8 space-y-3">
+            <div className="w-16 h-16 rounded-2xl bg-white border border-border flex items-center justify-center p-2 shadow-xs">
               <Image 
-                src="/images/logo.svg" 
+                src="/images/logo.png" 
                 alt="Priya Foot Wear" 
-                width={40} 
-                height={40} 
-                className="w-auto h-auto"
+                width={120} 
+                height={80} 
+                className="w-auto h-auto max-h-12 object-contain"
               />
             </div>
-            <div className="space-y-1.5">
-              <span className="text-xs font-extrabold tracking-[0.3em] uppercase text-accent">
+            <div className="space-y-1">
+              <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-muted-foreground">
                 Staff Secure Access
               </span>
-              <h2 className="text-2xl font-display font-bold uppercase tracking-tight text-foreground">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">
                 Priya Footwear
               </h2>
-              <p className="text-[11px] text-muted-foreground font-medium">
+              <p className="text-xs text-muted-foreground font-medium">
                 Enter your credentials to manage inventory and catalog settings.
               </p>
             </div>
           </div>
 
-          <div className="bg-card/60 backdrop-blur-xl border border-accent/20 rounded-2xl p-8 shadow-2xl shadow-black/10 dark:shadow-black/80 relative overflow-hidden group">
-            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-80" />
-
-            <form onSubmit={handleLoginSubmit} className="space-y-6">
+          <div className="bg-card border border-border/80 rounded-2xl p-7 sm:p-9 shadow-xs relative overflow-hidden">
+            <form onSubmit={handleLoginSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block">
+                <label className="text-xs font-semibold text-foreground block">
                   Registered Mobile Number or Email
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
                     <Phone className="h-4 w-4" />
                   </div>
                   <input
@@ -466,25 +460,25 @@ export default function AdminDashboard() {
                     placeholder="Enter 10-digit number or admin email"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3.5 bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 rounded-xl text-sm placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 text-foreground transition-all duration-300 font-semibold"
+                    className="w-full pl-11 pr-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm placeholder-muted-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground transition-all duration-200 font-medium"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block">
+                  <label className="text-xs font-semibold text-foreground block">
                     Security Password
                   </label>
                   <Link
                     href="/admin/forgot-password"
-                    className="text-[11px] font-bold text-accent hover:underline uppercase tracking-wider transition-colors duration-200"
+                    className="text-xs font-semibold text-foreground hover:underline transition-colors duration-200"
                   >
                     Forgot password?
                   </Link>
                 </div>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
                     <Lock className="h-4 w-4" />
                   </div>
                   <input
@@ -493,12 +487,12 @@ export default function AdminDashboard() {
                     placeholder="Enter staff security key"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-11 pr-11 py-3.5 bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 rounded-xl text-sm placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 text-foreground transition-all duration-300 font-semibold"
+                    className="w-full pl-11 pr-11 py-3 bg-secondary/40 border border-border rounded-xl text-sm placeholder-muted-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground transition-all duration-200 font-medium"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-accent transition-colors duration-200 cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -515,7 +509,7 @@ export default function AdminDashboard() {
               <button
                 type="submit"
                 disabled={isLoggingIn}
-                className="w-full py-4 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-accent/10 hover:shadow-lg hover:shadow-accent/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider transition-all duration-200 shadow-xs active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {isLoggingIn ? (
                   <><Loader2 className="h-4 w-4 animate-spin" /> Authenticating...</>
@@ -526,8 +520,8 @@ export default function AdminDashboard() {
             </form>
           </div>
 
-          <div className="flex justify-center mt-8">
-            <Link href="/" className="text-neutral-500 hover:text-accent text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 flex items-center gap-1.5">
+          <div className="flex justify-center mt-6">
+            <Link href="/" className="text-muted-foreground hover:text-foreground text-xs font-semibold transition-colors duration-200 flex items-center gap-1.5">
               ← Back to Main Website
             </Link>
           </div>
@@ -541,10 +535,10 @@ export default function AdminDashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/40 pb-6">
           <div className="flex items-center gap-3">
-            <ShieldAlert className="h-8 w-8 text-accent" />
+            <ShieldAlert className="h-8 w-8 text-foreground" />
             <div>
-              <h1 className="text-3xl font-display font-black tracking-tight uppercase">Admin Panel</h1>
-              <p className="text-xs text-muted-foreground font-semibold">Manage shoe inventory, pricing, featured collections, and catalog details.</p>
+              <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">Admin Console</h1>
+              <p className="text-xs text-muted-foreground font-medium">Manage shoe inventory, pricing, featured collections, and catalog details.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -553,7 +547,7 @@ export default function AdminDashboard() {
                 resetForm();
                 setIsAddOpen(true);
               }}
-              className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-foreground text-background font-bold text-xs uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-300 shadow-md shadow-accent/5 cursor-pointer"
+              className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-foreground text-background font-semibold text-xs uppercase tracking-wider hover:bg-foreground/90 transition-all duration-200 shadow-xs cursor-pointer"
             >
               <Plus className="h-4.5 w-4.5" />
               Add Footwear
@@ -567,14 +561,14 @@ export default function AdminDashboard() {
                 setConfirmPassword("");
                 setIsSecurityOpen(true);
               }}
-              className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-border/80 text-foreground font-bold text-xs uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-300 shadow-sm cursor-pointer"
+              className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-border text-foreground font-semibold text-xs uppercase tracking-wider hover:bg-secondary transition-all duration-200 cursor-pointer"
             >
               <KeyRound className="h-4.5 w-4.5" />
               Change Password
             </button>
             <button
               onClick={handleLogout}
-              className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-red-500/20 text-red-500 font-bold text-xs uppercase tracking-widest hover:bg-red-500/10 transition-all duration-300 shadow-sm cursor-pointer"
+              className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-red-500/20 text-red-600 dark:text-red-400 font-semibold text-xs uppercase tracking-wider hover:bg-red-500/10 transition-all duration-200 cursor-pointer"
             >
               <LogOut className="h-4.5 w-4.5" />
               Logout
@@ -584,56 +578,56 @@ export default function AdminDashboard() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="p-6 rounded-2xl bg-card border border-border/40 flex items-center justify-between">
+          <div className="p-6 rounded-2xl bg-card border border-border/80 flex items-center justify-between shadow-xs">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-muted-foreground">Total Collection</span>
-              <p className="text-3xl font-black mt-1">{totalProducts} Items</p>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Total Collection</span>
+              <p className="text-3xl font-black mt-1 text-foreground">{totalProducts} Items</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300">
+            <div className="p-3.5 rounded-xl bg-secondary text-foreground">
               <Archive className="h-5 w-5" />
             </div>
           </div>
-          <div className="p-6 rounded-2xl bg-card border border-border/40 flex items-center justify-between">
+          <div className="p-6 rounded-2xl bg-card border border-border/80 flex items-center justify-between shadow-xs">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-muted-foreground">Featured Treads</span>
-              <p className="text-3xl font-black mt-1">{featuredCount} Models</p>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Featured Treads</span>
+              <p className="text-3xl font-black mt-1 text-foreground">{featuredCount} Models</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-yellow-500/10 text-yellow-500">
+            <div className="p-3.5 rounded-xl bg-secondary text-foreground">
               <Star className="h-5 w-5 fill-current" />
             </div>
           </div>
-          <div className="p-6 rounded-2xl bg-card border border-border/40 flex items-center justify-between">
+          <div className="p-6 rounded-2xl bg-card border border-border/80 flex items-center justify-between shadow-xs">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-muted-foreground">New Arrivals</span>
-              <p className="text-3xl font-black mt-1">{newArrivalsCount} Shoes</p>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">New Arrivals</span>
+              <p className="text-3xl font-black mt-1 text-foreground">{newArrivalsCount} Shoes</p>
             </div>
-            <div className="p-3.5 rounded-xl bg-purple-500/10 text-purple-500">
+            <div className="p-3.5 rounded-xl bg-secondary text-foreground">
               <Sparkles className="h-5 w-5" />
             </div>
           </div>
         </div>
 
         {/* Table */}
-        <div className="bg-card border border-border/40 rounded-3xl overflow-hidden shadow-sm">
-          <div className="px-6 py-5 border-b border-border/40 flex items-center justify-between">
-            <h3 className="font-display font-bold text-sm uppercase tracking-wider text-muted-foreground">
+        <div className="bg-card border border-border/80 rounded-2xl overflow-hidden shadow-xs">
+          <div className="px-6 py-5 border-b border-border/60 flex items-center justify-between">
+            <h3 className="font-serif font-bold text-base text-foreground tracking-wide">
               Inventory Catalog ({products.length})
             </h3>
           </div>
           
           <div className="w-full">
             {isLoadingProducts ? (
-              <div className="text-center py-16 text-muted-foreground font-semibold flex justify-center"><Loader2 className="animate-spin" /></div>
+              <div className="text-center py-16 text-muted-foreground font-semibold flex justify-center"><Loader2 className="animate-spin text-foreground" /></div>
             ) : products.length === 0 ? (
               <div className="text-center py-16 text-muted-foreground font-semibold">No items in database.</div>
             ) : (
               <>
                 {/* Mobile Cards View */}
-                <div className="md:hidden divide-y divide-border/30">
+                <div className="md:hidden divide-y divide-border/40">
                   {products.map((p) => (
-                    <div key={p.id} className="p-4 flex flex-col gap-3 hover:bg-neutral-50 dark:hover:bg-neutral-900/10 transition-colors">
+                    <div key={p.id} className="p-4 flex flex-col gap-3 hover:bg-secondary/40 transition-colors">
                       <div className="flex gap-4 items-center">
-                        <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-border/40 shrink-0">
+                        <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-secondary border border-border/60 shrink-0">
                           <Image src={p.images[0] || "/placeholder.jpg"} alt={p.name} fill className="object-contain p-1" sizes="64px" />
                         </div>
                         <div className="flex-1">
@@ -644,24 +638,24 @@ export default function AdminDashboard() {
                       </div>
                       <div className="flex justify-between items-center pt-2">
                         <div className="flex gap-2">
-                          <button onClick={() => toggleFeatured(p.id, p.featured)} className={`flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border transition-all ${p.featured ? "bg-yellow-500/10 border-yellow-500/30 text-yellow-600 dark:text-yellow-500" : "border-border/50 text-muted-foreground"}`}>
+                          <button onClick={() => toggleFeatured(p.id, p.featured)} className={`flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border transition-all ${p.featured ? "bg-foreground text-background border-foreground font-semibold" : "border-border text-muted-foreground"}`}>
                             <Star className="h-3 w-3 fill-current" /> Featured
                           </button>
-                          <button onClick={() => toggleNewArrival(p.id, p.newArrival)} className={`flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border transition-all ${p.newArrival ? "bg-purple-500/10 border-purple-500/30 text-purple-600 dark:text-purple-500" : "border-border/50 text-muted-foreground"}`}>
+                          <button onClick={() => toggleNewArrival(p.id, p.newArrival)} className={`flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border transition-all ${p.newArrival ? "bg-foreground text-background border-foreground font-semibold" : "border-border text-muted-foreground"}`}>
                             <Sparkles className="h-3 w-3" /> New
                           </button>
                         </div>
                         <div className="flex justify-end gap-2">
-                          <button onClick={() => toggleStatus(p.id, p.status || 'published')} className={`text-[10px] font-bold uppercase px-2 py-1 rounded-lg border ${p.status === 'published' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : p.status === 'draft' ? 'bg-orange-500/10 text-orange-600 border-orange-500/30' : 'bg-neutral-500/10 text-neutral-600 border-neutral-500/30'}`}>
+                          <button onClick={() => toggleStatus(p.id, p.status || 'published')} className={`text-[10px] font-bold uppercase px-2 py-1 rounded-lg border ${p.status === 'published' ? 'bg-[#EAF5EC] text-[#2E7D32] border-[#2E7D32]/30' : 'bg-secondary text-muted-foreground border-border'}`}>
                             {p.status || 'published'}
                           </button>
-                          <button onClick={() => handleDuplicateClick(p)} className="p-2 rounded-lg border border-border/80 text-muted-foreground hover:text-foreground">
+                          <button onClick={() => handleDuplicateClick(p)} className="p-2 rounded-lg border border-border text-muted-foreground hover:text-foreground">
                             <Copy className="h-4 w-4" />
                           </button>
-                          <button onClick={() => handleEditClick(p)} className="p-2 rounded-lg border border-border/80 text-muted-foreground hover:text-accent">
+                          <button onClick={() => handleEditClick(p)} className="p-2 rounded-lg border border-border text-muted-foreground hover:text-foreground">
                             <Pencil className="h-4 w-4" />
                           </button>
-                          <button onClick={() => deleteProduct(p.id)} className="p-2 rounded-lg border border-border/80 text-muted-foreground hover:text-red-500">
+                          <button onClick={() => deleteProduct(p.id)} className="p-2 rounded-lg border border-border text-muted-foreground hover:text-red-500">
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </div>
@@ -674,7 +668,7 @@ export default function AdminDashboard() {
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-border/30 text-xs font-bold uppercase tracking-wider text-muted-foreground bg-muted/20">
+                      <tr className="border-b border-border/40 text-xs font-bold uppercase tracking-wider text-muted-foreground bg-secondary/30">
                         <th className="py-4 px-6">Product</th>
                         <th className="py-4 px-6">Category</th>
                         <th className="py-4 px-6">Price</th>
@@ -683,11 +677,11 @@ export default function AdminDashboard() {
                         <th className="py-4 px-6 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-border/30">
+                    <tbody className="divide-y divide-border/40">
                       {products.map((p) => (
-                        <tr key={p.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/10 transition-colors duration-200">
+                        <tr key={p.id} className="hover:bg-secondary/30 transition-colors duration-150">
                           <td className="py-4 px-6 flex items-center gap-4">
-                            <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-border/40 shrink-0">
+                            <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-secondary border border-border/60 shrink-0">
                               <Image src={p.images[0] || "/placeholder.jpg"} alt={p.name} fill className="object-contain p-1" sizes="48px" />
                             </div>
                             <div>
@@ -701,16 +695,16 @@ export default function AdminDashboard() {
                             <div className="flex gap-2">
                               <button
                                 onClick={() => toggleFeatured(p.id, p.featured)}
-                                className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full border transition-all ${
-                                  p.featured ? "bg-yellow-500/10 border-yellow-500/30 text-yellow-600 dark:text-yellow-500" : "border-border/50 text-muted-foreground"
+                                className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border transition-all ${
+                                  p.featured ? "bg-foreground text-background border-foreground font-semibold" : "border-border text-muted-foreground hover:text-foreground"
                                 }`}
                               >
                                 <Star className="h-3 w-3 fill-current" /> Featured
                               </button>
                               <button
                                 onClick={() => toggleNewArrival(p.id, p.newArrival)}
-                                className={`flex items-center gap-1 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-full border transition-all ${
-                                  p.newArrival ? "bg-purple-500/10 border-purple-500/30 text-purple-600 dark:text-purple-500" : "border-border/50 text-muted-foreground"
+                                className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border transition-all ${
+                                  p.newArrival ? "bg-foreground text-background border-foreground font-semibold" : "border-border text-muted-foreground hover:text-foreground"
                                 }`}
                               >
                                 <Sparkles className="h-3 w-3" /> New
@@ -725,17 +719,17 @@ export default function AdminDashboard() {
                             </div>
                           </td>
                           <td className="py-4 px-6 text-right">
-                            <div className="flex justify-end gap-2.5">
-                              <button onClick={() => toggleStatus(p.id, p.status || 'published')} className={`text-[10px] font-bold uppercase px-2 py-1 rounded-lg border ${p.status === 'published' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' : p.status === 'draft' ? 'bg-orange-500/10 text-orange-600 border-orange-500/30' : 'bg-neutral-500/10 text-neutral-600 border-neutral-500/30'}`}>
+                            <div className="flex justify-end gap-2">
+                              <button onClick={() => toggleStatus(p.id, p.status || 'published')} className={`text-[10px] font-bold uppercase px-2 py-1 rounded-lg border ${p.status === 'published' ? 'bg-[#EAF5EC] text-[#2E7D32] border-[#2E7D32]/30' : 'bg-secondary text-muted-foreground border-border'}`}>
                                 {p.status || 'published'}
                               </button>
-                              <button onClick={() => handleDuplicateClick(p)} className="p-2 rounded-lg border border-border/80 text-muted-foreground hover:text-foreground" title="Duplicate">
+                              <button onClick={() => handleDuplicateClick(p)} className="p-2 rounded-lg border border-border text-muted-foreground hover:text-foreground" title="Duplicate">
                                 <Copy className="h-4 w-4" />
                               </button>
-                              <button onClick={() => handleEditClick(p)} className="p-2 rounded-lg border border-border/80 text-muted-foreground hover:text-accent">
+                              <button onClick={() => handleEditClick(p)} className="p-2 rounded-lg border border-border text-muted-foreground hover:text-foreground">
                                 <Pencil className="h-4 w-4" />
                               </button>
-                              <button onClick={() => deleteProduct(p.id)} className="p-2 rounded-lg border border-border/80 text-muted-foreground hover:text-red-500">
+                              <button onClick={() => deleteProduct(p.id)} className="p-2 rounded-lg border border-border text-muted-foreground hover:text-red-500">
                                 <Trash2 className="h-4 w-4" />
                               </button>
                             </div>
@@ -751,16 +745,16 @@ export default function AdminDashboard() {
         </div>
 
         {/* Security & Password Section Card */}
-        <div className="bg-card border border-border/40 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-card border border-border/80 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="p-3.5 rounded-2xl bg-accent/10 text-accent shrink-0">
+            <div className="p-3.5 rounded-2xl bg-secondary text-foreground shrink-0">
               <KeyRound className="h-6 w-6" />
             </div>
             <div className="space-y-1">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-accent">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 Account Security
               </span>
-              <h3 className="text-lg font-display font-bold text-foreground">
+              <h3 className="text-lg font-serif font-bold text-foreground">
                 Administrator Password & Security
               </h3>
               <p className="text-xs text-muted-foreground max-w-xl leading-relaxed">
@@ -777,7 +771,7 @@ export default function AdminDashboard() {
               setConfirmPassword("");
               setIsSecurityOpen(true);
             }}
-            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-accent/10 shrink-0 cursor-pointer active:scale-[0.98]"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider transition-all duration-200 shadow-xs shrink-0 cursor-pointer active:scale-[0.98]"
           >
             <KeyRound className="h-4 w-4" />
             Change Password
@@ -798,9 +792,9 @@ export default function AdminDashboard() {
               className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             />
             
-            <div className="relative bg-card border border-border/40 rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden z-10 shadow-2xl">
-              <div className="px-6 py-5 border-b border-border/40 flex justify-between items-center">
-                <h3 className="font-display font-black text-xl uppercase tracking-wide">
+            <div className="relative bg-card border border-border/80 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden z-10 shadow-xl">
+              <div className="px-6 py-5 border-b border-border/60 flex justify-between items-center">
+                <h3 className="font-serif font-bold text-xl text-foreground">
                   {isEditOpen ? "Edit Footwear Item" : "Add New Footwear"}
                 </h3>
                 <button
@@ -810,25 +804,25 @@ export default function AdminDashboard() {
                     setIsEditOpen(false);
                     resetForm();
                   }}
-                  className="p-1.5 rounded-full bg-muted/60 text-foreground"
+                  className="p-1.5 rounded-full bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <form onSubmit={isEditOpen ? handleEditSubmit : handleAddSubmit} className="flex-grow overflow-y-auto p-6 space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Shoe Name</label>
-                    <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Aurelius Oxford" className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm" />
+              <form onSubmit={isEditOpen ? handleEditSubmit : handleAddSubmit} className="flex-grow overflow-y-auto p-6 space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Shoe Name</label>
+                    <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Aurelius Oxford" className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Price (INR)</label>
-                    <input type="number" required min={0} value={price} onChange={(e) => setPrice(Number(e.target.value) || 0)} className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm" />
+                  <div className="space-y-1.5">
+                    <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Price (INR)</label>
+                    <input type="number" required min={0} value={price} onChange={(e) => setPrice(Number(e.target.value) || 0)} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Category</label>
-                    <select value={category} onChange={(e) => setCategory(e.target.value as "Formal" | "Casual" | "Sports" | "Sandals" | "Slippers" | "Belts")} className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm">
+                  <div className="space-y-1.5">
+                    <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Category</label>
+                    <select value={category} onChange={(e) => setCategory(e.target.value as "Formal" | "Casual" | "Sports" | "Sandals" | "Slippers" | "Belts")} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground">
                       <option value="Formal">Formal Shoes</option>
                       <option value="Casual">Casual Shoes</option>
                       <option value="Sports">Sports Shoes</option>
@@ -837,41 +831,41 @@ export default function AdminDashboard() {
                       <option value="Belts">Belts</option>
                     </select>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Status</label>
-                    <select value={status} onChange={(e) => setStatus(e.target.value as any)} className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm">
+                  <div className="space-y-1.5">
+                    <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Status</label>
+                    <select value={status} onChange={(e) => setStatus(e.target.value as any)} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground">
                       <option value="published">Published</option>
                       <option value="draft">Draft</option>
                       <option value="archived">Archived</option>
                       <option value="coming_soon">Coming Soon</option>
                     </select>
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Material Details</label>
-                    <input type="text" value={material} onChange={(e) => setMaterial(e.target.value)} placeholder="e.g., Italian Leather" className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm" />
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Material Details</label>
+                    <input type="text" value={material} onChange={(e) => setMaterial(e.target.value)} placeholder="e.g., Handcrafted Full-Grain Leather" className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Description</label>
-                  <textarea rows={3} required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm resize-none" />
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Description</label>
+                  <textarea rows={3} required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground resize-none" />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Sizes (Comma Separated)</label>
-                    <input type="text" required value={sizesInput} onChange={(e) => setSizesInput(e.target.value)} className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Sizes (Comma Separated)</label>
+                    <input type="text" required value={sizesInput} onChange={(e) => setSizesInput(e.target.value)} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Colors (Comma Separated)</label>
-                    <input type="text" required value={colorsInput} onChange={(e) => setColorsInput(e.target.value)} className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm" />
+                  <div className="space-y-1.5">
+                    <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Colors (Comma Separated)</label>
+                    <input type="text" required value={colorsInput} onChange={(e) => setColorsInput(e.target.value)} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">Product Image</label>
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Product Image</label>
                   <div className="flex gap-3 items-center">
-                    <label className="flex-shrink-0 px-4 py-3 bg-neutral-200 dark:bg-neutral-800 text-xs font-bold uppercase rounded-xl cursor-pointer">
+                    <label className="flex-shrink-0 px-4 py-3 bg-secondary hover:bg-secondary/80 border border-border text-xs font-semibold uppercase rounded-xl cursor-pointer transition-colors">
                       <span>Upload Files</span>
                       <input 
                         type="file" multiple accept="image/*" className="hidden" 
@@ -884,23 +878,23 @@ export default function AdminDashboard() {
                         }}
                       />
                     </label>
-                    <span className="text-xs">OR</span>
-                    <input type="text" value={imageUrls} onChange={(e) => setImageUrls(e.target.value)} placeholder="Comma separated URLs..." className="flex-grow px-4 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm" />
+                    <span className="text-xs text-muted-foreground">OR</span>
+                    <input type="text" value={imageUrls} onChange={(e) => setImageUrls(e.target.value)} placeholder="Comma separated URLs..." className="flex-grow px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
                   </div>
                 </div>
 
                 <div className="flex gap-6 items-center pt-2">
                   <label className="flex items-center gap-2.5 text-sm font-semibold cursor-pointer">
-                    <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="w-4 h-4" /> Featured
+                    <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="w-4 h-4 accent-foreground" /> Featured
                   </label>
                   <label className="flex items-center gap-2.5 text-sm font-semibold cursor-pointer">
-                    <input type="checkbox" checked={newArrival} onChange={(e) => setNewArrival(e.target.checked)} className="w-4 h-4" /> New Arrival
+                    <input type="checkbox" checked={newArrival} onChange={(e) => setNewArrival(e.target.checked)} className="w-4 h-4 accent-foreground" /> New Arrival
                   </label>
                 </div>
 
-                <div className="pt-6 border-t border-border/40 flex justify-end gap-3">
-                  <button type="button" disabled={isSubmitting} onClick={() => { setIsAddOpen(false); setIsEditOpen(false); resetForm(); }} className="px-5 py-3 rounded-xl border border-border/80 text-xs uppercase font-bold text-muted-foreground">Cancel</button>
-                  <button type="submit" disabled={isSubmitting} className="px-6 py-3 rounded-xl bg-accent text-accent-foreground font-extrabold text-xs uppercase shadow-md disabled:opacity-50 flex items-center gap-2">
+                <div className="pt-5 border-t border-border/60 flex justify-end gap-3">
+                  <button type="button" disabled={isSubmitting} onClick={() => { setIsAddOpen(false); setIsEditOpen(false); resetForm(); }} className="px-5 py-3 rounded-xl border border-border text-xs uppercase font-semibold text-muted-foreground hover:bg-secondary transition-colors cursor-pointer">Cancel</button>
+                  <button type="submit" disabled={isSubmitting} className="px-6 py-3 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider shadow-xs disabled:opacity-50 flex items-center gap-2 cursor-pointer">
                     {isSubmitting && <Loader2 className="animate-spin h-4 w-4" />}
                     {isEditOpen ? "Save Changes" : "Create Product"}
                   </button>
@@ -922,18 +916,18 @@ export default function AdminDashboard() {
               className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             />
 
-            <div className="relative bg-card border border-border/40 rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden z-10 shadow-2xl">
-              <div className="px-6 py-5 border-b border-border/40 flex justify-between items-center">
+            <div className="relative bg-card border border-border/80 rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden z-10 shadow-xl">
+              <div className="px-6 py-5 border-b border-border/60 flex justify-between items-center">
                 <div className="flex items-center gap-2.5">
-                  <KeyRound className="h-5 w-5 text-accent" />
-                  <h3 className="font-display font-black text-lg uppercase tracking-wide">
+                  <KeyRound className="h-5 w-5 text-foreground" />
+                  <h3 className="font-serif font-bold text-lg text-foreground">
                     Change Password
                   </h3>
                 </div>
                 <button
                   disabled={isChangingPassword}
                   onClick={() => setIsSecurityOpen(false)}
-                  className="p-1.5 rounded-full bg-muted/60 text-foreground hover:bg-muted transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   aria-label="Close dialog"
                 >
                   <X className="h-5 w-5" />
@@ -946,8 +940,8 @@ export default function AdminDashboard() {
                 </p>
 
                 {/* Current Password */}
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">
                     Current Password
                   </label>
                   <div className="relative">
@@ -957,12 +951,12 @@ export default function AdminDashboard() {
                       placeholder="Enter current password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
-                      className="w-full pl-4 pr-11 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 font-semibold text-foreground placeholder-neutral-400 dark:placeholder-neutral-600"
+                      className="w-full pl-4 pr-11 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground font-medium text-foreground placeholder-muted-foreground"
                     />
                     <button
                       type="button"
                       onClick={() => setShowCurrentPass(!showCurrentPass)}
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-accent cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted-foreground hover:text-foreground cursor-pointer"
                       aria-label={showCurrentPass ? "Hide current password" : "Show current password"}
                     >
                       {showCurrentPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -971,8 +965,8 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* New Password */}
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">
                     New Password
                   </label>
                   <div className="relative">
@@ -982,12 +976,12 @@ export default function AdminDashboard() {
                       placeholder="Minimum 8 characters"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="w-full pl-4 pr-11 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 font-semibold text-foreground placeholder-neutral-400 dark:placeholder-neutral-600"
+                      className="w-full pl-4 pr-11 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground font-medium text-foreground placeholder-muted-foreground"
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewPass(!showNewPass)}
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-accent cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted-foreground hover:text-foreground cursor-pointer"
                       aria-label={showNewPass ? "Hide new password" : "Show new password"}
                     >
                       {showNewPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -996,8 +990,8 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Confirm New Password */}
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">
+                <div className="space-y-1.5">
+                  <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -1007,12 +1001,12 @@ export default function AdminDashboard() {
                       placeholder="Re-enter new password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="w-full pl-4 pr-11 py-3 bg-neutral-50 dark:bg-neutral-900 border border-border/50 rounded-xl text-sm focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 font-semibold text-foreground placeholder-neutral-400 dark:placeholder-neutral-600"
+                      className="w-full pl-4 pr-11 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground font-medium text-foreground placeholder-muted-foreground"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPass(!showConfirmPass)}
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-accent cursor-pointer"
+                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted-foreground hover:text-foreground cursor-pointer"
                       aria-label={showConfirmPass ? "Hide confirm password" : "Show confirm password"}
                     >
                       {showConfirmPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -1021,13 +1015,13 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Password validation indicators */}
-                <div className="p-3 rounded-xl bg-muted/40 border border-border/40 text-[11px] space-y-1.5 text-muted-foreground">
-                  <div className={`flex items-center gap-1.5 ${newPassword.length >= 8 ? "text-emerald-500 font-bold" : ""}`}>
-                    <div className={`w-1.5 h-1.5 rounded-full ${newPassword.length >= 8 ? "bg-emerald-500" : "bg-neutral-400"}`} />
+                <div className="p-3 rounded-xl bg-secondary/60 border border-border text-[11px] space-y-1.5 text-muted-foreground">
+                  <div className={`flex items-center gap-1.5 ${newPassword.length >= 8 ? "text-[#2E7D32] font-semibold" : ""}`}>
+                    <div className={`w-1.5 h-1.5 rounded-full ${newPassword.length >= 8 ? "bg-[#2E7D32]" : "bg-neutral-400"}`} />
                     <span>Minimum 8 characters</span>
                   </div>
-                  <div className={`flex items-center gap-1.5 ${newPassword && confirmPassword && newPassword === confirmPassword ? "text-emerald-500 font-bold" : ""}`}>
-                    <div className={`w-1.5 h-1.5 rounded-full ${newPassword && confirmPassword && newPassword === confirmPassword ? "bg-emerald-500" : "bg-neutral-400"}`} />
+                  <div className={`flex items-center gap-1.5 ${newPassword && confirmPassword && newPassword === confirmPassword ? "text-[#2E7D32] font-semibold" : ""}`}>
+                    <div className={`w-1.5 h-1.5 rounded-full ${newPassword && confirmPassword && newPassword === confirmPassword ? "bg-[#2E7D32]" : "bg-neutral-400"}`} />
                     <span>Passwords match</span>
                   </div>
                 </div>
@@ -1040,25 +1034,25 @@ export default function AdminDashboard() {
                 )}
 
                 {securitySuccess && (
-                  <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                  <div className="p-3.5 rounded-xl bg-[#EAF5EC] border border-[#2E7D32]/30 text-[#2E7D32] text-xs font-semibold flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>{securitySuccess}</span>
                   </div>
                 )}
 
-                <div className="pt-4 border-t border-border/40 flex justify-end gap-3">
+                <div className="pt-4 border-t border-border/60 flex justify-end gap-3">
                   <button
                     type="button"
                     disabled={isChangingPassword}
                     onClick={() => setIsSecurityOpen(false)}
-                    className="px-5 py-3 rounded-xl border border-border/80 text-xs uppercase font-bold text-muted-foreground hover:bg-muted/40 cursor-pointer"
+                    className="px-5 py-3 rounded-xl border border-border text-xs uppercase font-semibold text-muted-foreground hover:bg-secondary transition-colors cursor-pointer"
                   >
                     Close
                   </button>
                   <button
                     type="submit"
                     disabled={isChangingPassword || newPassword.length < 8 || newPassword !== confirmPassword}
-                    className="px-6 py-3 rounded-xl bg-accent text-accent-foreground font-extrabold text-xs uppercase tracking-widest shadow-md hover:bg-accent/90 disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                    className="px-6 py-3 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider shadow-xs disabled:opacity-50 flex items-center gap-2 cursor-pointer"
                   >
                     {isChangingPassword && <Loader2 className="animate-spin h-4 w-4" />}
                     Update Password

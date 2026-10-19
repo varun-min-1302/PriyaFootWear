@@ -54,8 +54,10 @@ export default async function ProductsPage() {
   return (
     <div className="pt-20 bg-background min-h-screen">
       <Suspense fallback={
-        <div className="max-w-7xl mx-auto px-4 py-32 text-center text-muted-foreground font-semibold">
-          Loading footwear collection...
+        <div className="max-w-7xl mx-auto px-4 py-32 flex flex-col items-center justify-center space-y-3 text-center">
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <span className="text-xs font-medium tracking-wide">Loading footwear collection...</span>
+          </div>
         </div>
       }>
         <CatalogContent initialProducts={products} />

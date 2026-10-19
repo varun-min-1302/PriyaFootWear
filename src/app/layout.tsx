@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
@@ -7,6 +7,12 @@ import Footer from "@/components/Footer";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import BackToTop from "@/components/BackToTop";
 import { CustomerExperienceProvider } from "@/context/CustomerExperienceContext";
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -47,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${playfair.variable} ${outfit.variable} ${plusJakartaSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300 relative">
@@ -92,9 +98,6 @@ export default function RootLayout({
           }}
         />
         <ThemeProvider defaultTheme="light">
-          {/* Subtle design texture */}
-          <div className="noise-overlay" />
-          
           <CustomerExperienceProvider>
             <Navbar />
             <main className="flex-grow flex flex-col">{children}</main>

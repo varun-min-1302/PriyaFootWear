@@ -47,25 +47,25 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-24 bg-background min-h-screen">
+    <div className="pt-24 flex-1 bg-background">
       {/* Page Header */}
-      <section className="py-16 text-center max-w-3xl mx-auto px-4 space-y-4">
-        <span className="text-xs font-bold tracking-[0.25em] uppercase text-accent">
+      <section className="py-16 text-center max-w-3xl mx-auto px-4 space-y-3">
+        <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-muted-foreground">
           Get in Touch
         </span>
-        <h1 className="text-fluid-h2 font-display font-black tracking-tight uppercase leading-none">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-foreground">
           Contact Store
         </h1>
-        <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl mx-auto">
           Have questions about sizing, pricing, or shipping? Fill out the contact form below, or click to chat with our footwear specialists directly via WhatsApp.
         </p>
       </section>
 
       {/* Main Form and Info Layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         
         {/* Left Column: Zod-validated Form (7 cols) */}
-        <div className="lg:col-span-7 bg-card border border-border/40 p-8 sm:p-10 rounded-3xl relative overflow-hidden shadow-sm">
+        <div className="lg:col-span-7 bg-card border border-border/80 p-7 sm:p-9 rounded-2xl relative overflow-hidden shadow-xs">
           {/* Success Overlay */}
           {isSubmitted && (
             <motion.div
@@ -73,30 +73,32 @@ export default function ContactPage() {
               animate={{ opacity: 1 }}
               className="absolute inset-0 bg-card/95 backdrop-blur-sm z-15 flex flex-col items-center justify-center p-6 text-center space-y-4"
             >
-              <CheckCircle2 className="h-12 w-12 text-emerald-500 animate-bounce" />
+              <div className="w-12 h-12 rounded-full bg-[#EAF5EC] text-[#2E7D32] flex items-center justify-center">
+                <CheckCircle2 className="h-6 w-6" />
+              </div>
               <div className="space-y-1.5">
-                <h3 className="font-display font-bold text-lg">Inquiry Sent Successfully!</h3>
+                <h3 className="font-serif font-bold text-lg text-foreground">Inquiry Sent Successfully!</h3>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
                   Thank you for contacting Priya Foot Wear. Our customer support staff will call or message you shortly.
                 </p>
               </div>
               <button
                 onClick={() => setIsSubmitted(false)}
-                className="py-2.5 px-6 rounded-xl bg-foreground text-background font-bold text-xs uppercase tracking-wider"
+                className="py-2.5 px-6 rounded-xl bg-foreground text-background font-semibold text-xs uppercase tracking-wider cursor-pointer"
               >
                 Send New Message
               </button>
             </motion.div>
           )}
 
-          <h2 className="font-display font-black text-xl uppercase tracking-wide mb-6">
+          <h2 className="font-serif font-bold text-xl text-foreground mb-6">
             Send Us an Inquiry
           </h2>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Name Input */}
-            <div className="space-y-2">
-              <label htmlFor="name" className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">
+            <div className="space-y-1.5">
+              <label htmlFor="name" className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">
                 Full Name
               </label>
               <input
@@ -104,9 +106,9 @@ export default function ContactPage() {
                 type="text"
                 placeholder="e.g., Rohan Malhotra"
                 {...register("name")}
-                className={`w-full px-4 py-3 bg-muted border ${
-                  errors.name ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-border/50 focus:border-accent focus:ring-accent/20"
-                } focus:ring-2 focus:ring-offset-0 rounded-xl text-sm transition-all outline-none`}
+                className={`w-full px-4 py-3 bg-secondary/40 border ${
+                  errors.name ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-border focus:border-foreground focus:ring-1 focus:ring-foreground"
+                } rounded-xl text-sm transition-all outline-none font-medium text-foreground`}
               />
               {errors.name && (
                 <p className="text-xs text-red-500 font-semibold">{errors.name.message}</p>
@@ -114,8 +116,8 @@ export default function ContactPage() {
             </div>
 
             {/* Phone Input */}
-            <div className="space-y-2">
-              <label htmlFor="phone" className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">
+            <div className="space-y-1.5">
+              <label htmlFor="phone" className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">
                 Mobile Number (10 Digits)
               </label>
               <input
@@ -123,9 +125,9 @@ export default function ContactPage() {
                 type="tel"
                 placeholder="e.g., 9876543210"
                 {...register("phone")}
-                className={`w-full px-4 py-3 bg-muted border ${
-                  errors.phone ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-border/50 focus:border-accent focus:ring-accent/20"
-                } focus:ring-2 focus:ring-offset-0 rounded-xl text-sm transition-all outline-none`}
+                className={`w-full px-4 py-3 bg-secondary/40 border ${
+                  errors.phone ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-border focus:border-foreground focus:ring-1 focus:ring-foreground"
+                } rounded-xl text-sm transition-all outline-none font-medium text-foreground`}
               />
               {errors.phone && (
                 <p className="text-xs text-red-500 font-semibold">{errors.phone.message}</p>
@@ -133,8 +135,8 @@ export default function ContactPage() {
             </div>
 
             {/* Message Input */}
-            <div className="space-y-2">
-              <label htmlFor="message" className="text-xs uppercase tracking-widest text-muted-foreground font-extrabold block">
+            <div className="space-y-1.5">
+              <label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">
                 Message / Footwear Requirements
               </label>
               <textarea
@@ -142,9 +144,9 @@ export default function ContactPage() {
                 rows={5}
                 placeholder="Detail what type of shoes, size, or color you are looking for..."
                 {...register("message")}
-                className={`w-full px-4 py-3 bg-muted border ${
-                  errors.message ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-border/50 focus:border-accent focus:ring-accent/20"
-                } focus:ring-2 focus:ring-offset-0 rounded-xl text-sm transition-all outline-none resize-none`}
+                className={`w-full px-4 py-3 bg-secondary/40 border ${
+                  errors.message ? "border-red-500 focus:ring-red-500/20 focus:border-red-500" : "border-border focus:border-foreground focus:ring-1 focus:ring-foreground"
+                } rounded-xl text-sm transition-all outline-none resize-none font-medium text-foreground`}
               />
               {errors.message && (
                 <p className="text-xs text-red-500 font-semibold">{errors.message.message}</p>
@@ -155,7 +157,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center justify-center gap-2.5 w-full py-4.5 rounded-xl bg-foreground text-background font-bold text-xs uppercase tracking-widest hover:bg-accent hover:text-accent-foreground disabled:opacity-50 transition-all duration-300 shadow-md shadow-accent/5 cursor-pointer active:scale-98"
+              className="flex items-center justify-center gap-2.5 w-full py-4 rounded-xl bg-foreground text-background font-semibold text-xs uppercase tracking-wider hover:bg-foreground/90 disabled:opacity-50 transition-all duration-200 shadow-xs cursor-pointer active:scale-[0.99]"
             >
               {isSubmitting ? (
                 <span>Submitting Inquiry...</span>
@@ -170,17 +172,17 @@ export default function ContactPage() {
         </div>
 
         {/* Right Column: Contact Cards & Map (5 cols) */}
-        <div className="lg:col-span-5 space-y-8">
+        <div className="lg:col-span-5 space-y-6">
           
           {/* Quick Info Grid */}
-          <div className="p-8 rounded-3xl bg-card border border-border/40 space-y-6 shadow-sm">
-            <h3 className="font-display font-black text-lg uppercase tracking-wide border-b border-border/40 pb-4">
+          <div className="p-7 sm:p-8 rounded-2xl bg-card border border-border/80 space-y-6 shadow-xs">
+            <h3 className="font-serif font-bold text-lg text-foreground border-b border-border/60 pb-4">
               Direct Contact
             </h3>
             
             <ul className="space-y-5 text-sm">
               <li className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-muted text-accent shrink-0">
+                <div className="p-3 rounded-xl bg-secondary text-foreground shrink-0">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
@@ -194,7 +196,7 @@ export default function ContactPage() {
               </li>
 
               <li className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-muted text-accent shrink-0">
+                <div className="p-3 rounded-xl bg-secondary text-foreground shrink-0">
                   <MessageSquare className="h-5 w-5" />
                 </div>
                 <div>
@@ -203,7 +205,7 @@ export default function ContactPage() {
                     href="https://wa.me/918374284265"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-emerald-600 hover:underline font-semibold block mt-1"
+                    className="text-xs text-[#2E7D32] hover:underline font-semibold block mt-1"
                   >
                     +91 83742 84265 (Click to chat)
                   </a>
@@ -211,7 +213,7 @@ export default function ContactPage() {
               </li>
 
               <li className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-muted text-accent shrink-0">
+                <div className="p-3 rounded-xl bg-secondary text-foreground shrink-0">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
@@ -223,13 +225,13 @@ export default function ContactPage() {
               </li>
 
               <li className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-muted text-accent shrink-0">
+                <div className="p-3 rounded-xl bg-secondary text-foreground shrink-0">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
                   <h4 className="font-bold text-foreground">Showroom Hours</h4>
                   <div className="text-xs text-muted-foreground leading-relaxed mt-1 space-y-0.5">
-                    <p className="font-semibold text-neutral-300">Mon - Sat: 10:00 AM - 08:30 PM</p>
+                    <p className="font-semibold text-foreground">Mon - Sat: 10:00 AM - 08:30 PM</p>
                     <p>Sunday: Closed</p>
                   </div>
                 </div>
@@ -238,8 +240,8 @@ export default function ContactPage() {
           </div>
 
           {/* Styled Google Maps iframe & Directions */}
-          <div className="rounded-3xl border border-border/40 overflow-hidden relative shadow-sm bg-card flex flex-col">
-            <div className="h-[250px] w-full">
+          <div className="rounded-2xl border border-border/80 overflow-hidden relative shadow-xs bg-card flex flex-col">
+            <div className="h-[220px] w-full">
               <iframe
                 src="https://maps.google.com/maps?q=Jeep+Stand,+Opposite+Gandhi+Ganj,+Bhainsa,+Telangana+504103&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 width="100%"
@@ -251,7 +253,7 @@ export default function ContactPage() {
                 title="Priya Foot Wear Showroom Google Map Location"
               />
             </div>
-            <div className="p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/40">
+            <div className="p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60">
               <div>
                 <h4 className="font-bold text-sm text-foreground">Priya Foot Wear</h4>
                 <p className="text-xs text-muted-foreground mt-0.5">Shop # 02, Jeep Stand, Bhainsa, TS</p>
@@ -260,7 +262,7 @@ export default function ContactPage() {
                 href="https://www.google.com/maps/dir/?api=1&destination=Jeep+Stand,+Opposite+Gandhi+Ganj,+Bhainsa,+Telangana+504103"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-accent-foreground font-bold text-xs uppercase tracking-widest hover:bg-accent/90 transition-all w-full sm:w-auto text-center shadow-md active:scale-95"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-foreground text-background font-semibold text-xs uppercase tracking-wider hover:bg-foreground/90 transition-all w-full sm:w-auto text-center shadow-xs cursor-pointer active:scale-95"
               >
                 <MapPin className="h-4 w-4" />
                 Get Directions

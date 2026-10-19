@@ -28,44 +28,44 @@ const benefits = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-24 bg-neutral-50 dark:bg-neutral-900/30 border-y border-border/20 relative overflow-hidden">
+    <section className="py-20 bg-background border-t border-border/60 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold tracking-[0.25em] uppercase text-accent">
+        <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-muted-foreground">
             Our Commitment
           </span>
-          <h2 className="text-fluid-h2 font-display font-black tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foreground tracking-tight">
             Why Choose Priya Foot Wear?
           </h2>
-          <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
             For decades, we&apos;ve focused on delivering an elite walking experience. We believe premium footwear shouldn&apos;t just look luxury; it must feel it.
           </p>
         </div>
 
         {/* Benefits Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {benefits.map((benefit, idx) => {
             const IconComponent = benefit.icon;
             return (
               <motion.div
                 key={benefit.title}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group p-8 rounded-2xl bg-card border border-border/40 hover:border-accent/30 hover:shadow-xl dark:hover:shadow-accent/5 hover:-translate-y-1 transition-all duration-300 relative flex flex-col items-start"
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="group p-6 sm:p-7 rounded-2xl bg-card border border-border/80 hover:border-border hover:shadow-xs transition-all duration-200 relative flex flex-col items-start"
               >
-                {/* Icon Container with Gold Glow */}
-                <div className="p-4 rounded-xl bg-neutral-200 dark:bg-neutral-800 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300 mb-6 flex items-center justify-center shadow-md">
-                  <IconComponent className="h-6 w-6" />
+                {/* Icon Container */}
+                <div className="p-3.5 rounded-xl bg-secondary text-foreground group-hover:bg-foreground group-hover:text-background transition-colors duration-200 mb-5 flex items-center justify-center">
+                  <IconComponent className="h-5 w-5" />
                 </div>
 
-                <h3 className="font-display font-bold text-lg mb-3">
+                <h3 className="font-serif font-bold text-base text-foreground mb-2">
                   {benefit.title}
                 </h3>
                 
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-xs text-muted-foreground leading-relaxed">
                   {benefit.description}
                 </p>
               </motion.div>

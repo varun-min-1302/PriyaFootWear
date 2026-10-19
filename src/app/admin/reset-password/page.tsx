@@ -159,24 +159,24 @@ function ResetPasswordForm() {
   return (
     <div className="w-full max-w-md relative z-10">
       {/* Brand Header */}
-      <div className="flex flex-col items-center text-center mb-10 space-y-4">
-        <div className="w-16 h-16 rounded-full bg-neutral-900 border border-accent/30 flex items-center justify-center p-3 shadow-lg shadow-accent/5">
+      <div className="flex flex-col items-center text-center mb-8 space-y-3">
+        <div className="w-16 h-16 rounded-2xl bg-white border border-border flex items-center justify-center p-2 shadow-xs">
           <Image
-            src="/images/logo.svg"
+            src="/images/logo.png"
             alt="Priya Foot Wear"
-            width={40}
-            height={40}
-            className="w-auto h-auto"
+            width={120}
+            height={80}
+            className="w-auto h-auto max-h-12 object-contain"
           />
         </div>
-        <div className="space-y-1.5">
-          <span className="text-xs font-extrabold tracking-[0.3em] uppercase text-accent">
+        <div className="space-y-1">
+          <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-muted-foreground">
             Administrator Security
           </span>
-          <h1 className="text-2xl font-display font-bold uppercase tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">
             {pageState === "success" ? "Password Updated" : "Reset Password"}
           </h1>
-          <p className="text-[11px] text-muted-foreground font-medium max-w-sm">
+          <p className="text-xs text-muted-foreground font-medium max-w-sm">
             {pageState === "success"
               ? "Your administrator credentials have been successfully updated."
               : pageState === "invalid_link"
@@ -187,14 +187,12 @@ function ResetPasswordForm() {
       </div>
 
       {/* Card Body */}
-      <div className="bg-card/60 backdrop-blur-xl border border-accent/20 rounded-2xl p-8 shadow-2xl shadow-black/10 dark:shadow-black/80 relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-80" />
-
+      <div className="bg-card border border-border/80 rounded-2xl p-7 sm:p-9 shadow-xs relative overflow-hidden">
         {/* State 1: Checking Session */}
         {pageState === "checking" && (
           <div className="py-12 flex flex-col items-center justify-center space-y-4 text-center">
-            <Loader2 className="h-8 w-8 animate-spin text-accent" />
-            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+            <Loader2 className="h-8 w-8 animate-spin text-foreground" />
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Verifying recovery authorization...
             </p>
           </div>
@@ -217,13 +215,13 @@ function ResetPasswordForm() {
             <div className="pt-2 flex flex-col gap-3">
               <Link
                 href="/admin/forgot-password"
-                className="w-full py-3.5 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 text-center shadow-md cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 text-center shadow-xs cursor-pointer"
               >
                 Request a New Reset Link
               </Link>
               <Link
                 href="/admin"
-                className="w-full py-3.5 rounded-xl border border-border text-foreground font-bold text-xs uppercase tracking-widest hover:bg-muted/40 transition-all duration-300 text-center cursor-pointer"
+                className="w-full py-3.5 rounded-xl border border-border text-foreground font-semibold text-xs uppercase tracking-wider hover:bg-secondary transition-all duration-200 text-center cursor-pointer"
               >
                 Back to Admin Login
               </Link>
@@ -233,14 +231,14 @@ function ResetPasswordForm() {
 
         {/* State 3: Ready — Password Form */}
         {pageState === "ready" && (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-5">
             {/* New Password */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block">
+              <label className="text-xs font-semibold text-foreground block">
                 New Security Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -249,12 +247,12 @@ function ResetPasswordForm() {
                   placeholder="Minimum 8 characters"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full pl-11 pr-11 py-3.5 bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 rounded-xl text-sm placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 text-foreground transition-all duration-300 font-semibold"
+                  className="w-full pl-11 pr-11 py-3 bg-secondary/40 border border-border rounded-xl text-sm placeholder-muted-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground transition-all duration-200 font-medium"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-accent transition-colors duration-200 cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -264,11 +262,11 @@ function ResetPasswordForm() {
 
             {/* Confirm New Password */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block">
+              <label className="text-xs font-semibold text-foreground block">
                 Confirm New Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <input
@@ -277,12 +275,12 @@ function ResetPasswordForm() {
                   placeholder="Re-enter new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full pl-11 pr-11 py-3.5 bg-neutral-50 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 rounded-xl text-sm placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-accent/60 focus:ring-1 focus:ring-accent/60 text-foreground transition-all duration-300 font-semibold"
+                  className="w-full pl-11 pr-11 py-3 bg-secondary/40 border border-border rounded-xl text-sm placeholder-muted-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground transition-all duration-200 font-medium"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-accent transition-colors duration-200 cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer"
                   aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                 >
                   {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -291,13 +289,13 @@ function ResetPasswordForm() {
             </div>
 
             {/* Password Validation Hints */}
-            <div className="p-3 rounded-xl bg-muted/40 border border-border/50 text-[11px] space-y-1.5 text-muted-foreground">
-              <div className={`flex items-center gap-1.5 ${newPassword.length >= 8 ? "text-emerald-500 font-bold" : ""}`}>
-                <div className={`w-1.5 h-1.5 rounded-full ${newPassword.length >= 8 ? "bg-emerald-500" : "bg-neutral-400"}`} />
+            <div className="p-3 rounded-xl bg-secondary/60 border border-border text-[11px] space-y-1.5 text-muted-foreground">
+              <div className={`flex items-center gap-1.5 ${newPassword.length >= 8 ? "text-[#2E7D32] font-semibold" : ""}`}>
+                <div className={`w-1.5 h-1.5 rounded-full ${newPassword.length >= 8 ? "bg-[#2E7D32]" : "bg-neutral-400"}`} />
                 <span>At least 8 characters in length</span>
               </div>
-              <div className={`flex items-center gap-1.5 ${newPassword && confirmPassword && newPassword === confirmPassword ? "text-emerald-500 font-bold" : ""}`}>
-                <div className={`w-1.5 h-1.5 rounded-full ${newPassword && confirmPassword && newPassword === confirmPassword ? "bg-emerald-500" : "bg-neutral-400"}`} />
+              <div className={`flex items-center gap-1.5 ${newPassword && confirmPassword && newPassword === confirmPassword ? "text-[#2E7D32] font-semibold" : ""}`}>
+                <div className={`w-1.5 h-1.5 rounded-full ${newPassword && confirmPassword && newPassword === confirmPassword ? "bg-[#2E7D32]" : "bg-neutral-400"}`} />
                 <span>Passwords match</span>
               </div>
             </div>
@@ -312,7 +310,7 @@ function ResetPasswordForm() {
             <button
               type="submit"
               disabled={isSubmitting || newPassword.length < 8 || newPassword !== confirmPassword}
-              className="w-full py-4 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-xs uppercase tracking-widest transition-all duration-300 shadow-md shadow-accent/10 hover:shadow-lg hover:shadow-accent/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider transition-all duration-200 shadow-xs active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -332,23 +330,23 @@ function ResetPasswordForm() {
         {/* State 4: Success */}
         {pageState === "success" && (
           <div className="space-y-6 text-center">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-500">
+            <div className="w-14 h-14 rounded-full bg-[#EAF5EC] border border-[#2E7D32]/30 flex items-center justify-center mx-auto text-[#2E7D32]">
               <CheckCircle2 className="h-7 w-7" />
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-foreground">Password Reset Complete</h3>
+              <h3 className="text-lg font-serif font-bold text-foreground">Password Reset Complete</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Your new administrator password has been saved. You can now use your updated password to sign in.
               </p>
-              <p className="text-[11px] font-bold text-accent pt-2">
+              <p className="text-xs font-semibold text-foreground pt-2">
                 Redirecting to login in {countdown}s...
               </p>
             </div>
 
             <Link
               href="/admin"
-              className="w-full py-3.5 rounded-xl bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 text-center shadow-md cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-foreground hover:bg-foreground/90 text-background font-semibold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 text-center shadow-xs cursor-pointer"
             >
               Sign In to Console
             </Link>
@@ -357,10 +355,10 @@ function ResetPasswordForm() {
       </div>
 
       {/* Footer Back Link */}
-      <div className="flex justify-center mt-8">
+      <div className="flex justify-center mt-6">
         <Link
           href="/admin"
-          className="text-neutral-500 hover:text-accent text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 flex items-center gap-1.5"
+          className="text-muted-foreground hover:text-foreground text-xs font-semibold transition-colors duration-200 flex items-center gap-1.5"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Admin Login
@@ -372,17 +370,12 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center relative overflow-hidden px-4 py-12">
-      {/* Background ambient glows matching the website design */}
-      <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-accent/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-accent/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4 py-12">
       <Suspense
         fallback={
-          <div className="w-full max-w-md p-8 bg-card/60 backdrop-blur-xl border border-accent/20 rounded-2xl flex flex-col items-center justify-center space-y-4">
-            <Loader2 className="h-8 w-8 animate-spin text-accent" />
-            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+          <div className="w-full max-w-md p-8 bg-card border border-border rounded-2xl flex flex-col items-center justify-center space-y-4">
+            <Loader2 className="h-8 w-8 animate-spin text-foreground" />
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Loading recovery console...
             </p>
           </div>
