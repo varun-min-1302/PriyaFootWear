@@ -94,13 +94,27 @@ export default function AdminDashboard() {
     setIsLoadingProducts(false);
   }, [supabase]);
 
-  // Check Session
+  // Check Session (verified via Auth server + public.admins membership)
   useEffect(() => {
     const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        setIsLoggedIn(true);
-        fetchProducts();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (user) {
+        const { data: adminRecord } = await supabase
+          .from("admins")
+          .select("id")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (adminRecord?.id) {
+          setIsLoggedIn(true);
+          fetchProducts();
+        } else {
+          await supabase.auth.signOut();
+          setIsLoggedIn(false);
+        }
       }
       setIsLoggingIn(false);
     };
@@ -122,12 +136,27 @@ export default function AdminDashboard() {
       password: password,
     });
 
-    if (error) {
+    if (error || !data.user) {
       setLoginError("Invalid credentials or security password.");
-    } else if (data.session) {
-      setIsLoggedIn(true);
-      fetchProducts();
+      setIsLoggingIn(false);
+      return;
     }
+
+    const { data: adminRecord } = await supabase
+      .from("admins")
+      .select("id")
+      .eq("id", data.user.id)
+      .maybeSingle();
+
+    if (!adminRecord?.id) {
+      await supabase.auth.signOut();
+      setLoginError("Access denied: administrator privileges required.");
+      setIsLoggingIn(false);
+      return;
+    }
+
+    setIsLoggedIn(true);
+    fetchProducts();
     setIsLoggingIn(false);
   };
 
@@ -255,13 +284,8 @@ export default function AdminDashboard() {
     
     const uploadedUrls: string[] = [];
     for (const file of uploadFiles) {
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-      const filePath = `public/${fileName}`;
-
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("filePath", filePath);
 
       const { publicUrl } = await uploadImageAction(formData);
       uploadedUrls.push(publicUrl);
@@ -818,7 +842,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Price (INR)</label>
-                    <input type="number" required min={0} value={price} onChange={(e) => setPrice(Number(e.target.value) || 0)} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
+                    <input type="number" required min={1} value={price} onChange={(e) => setPrice(Number(e.target.value) || 0)} className="w-full px-4 py-3 bg-secondary/40 border border-border rounded-xl text-sm focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground text-foreground" />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold block">Category</label>
@@ -868,7 +892,7 @@ export default function AdminDashboard() {
                     <label className="flex-shrink-0 px-4 py-3 bg-secondary hover:bg-secondary/80 border border-border text-xs font-semibold uppercase rounded-xl cursor-pointer transition-colors">
                       <span>Upload Files</span>
                       <input 
-                        type="file" multiple accept="image/*" className="hidden" 
+                        type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" 
                         onChange={(e) => {
                           const files = Array.from(e.target.files || []);
                           if (files.length > 0) {

@@ -2,16 +2,21 @@ import HomeClient from "./HomeClient";
 import { createClient } from "@/lib/supabase/server";
 import { Product } from "@/types/product";
 import { CategoryItem } from "@/components/FeaturedCategories";
+import {
+  PUBLIC_PRODUCT_COLUMNS,
+  formatPublicProduct,
+  type PublicProductRow,
+} from "@/lib/security/publicQueries";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const supabase = await createClient();
 
-  // Fetch best sellers (highest views/enquiries)
+  // Fetch best sellers (ordered by view_count without exposing view_count column to client)
   const { data: bestSellerData } = await supabase
     .from("products")
-    .select("*")
+    .select(PUBLIC_PRODUCT_COLUMNS)
     .eq("status", "published")
     .order("view_count", { ascending: false })
     .limit(4);
@@ -19,7 +24,7 @@ export default async function Home() {
   // Fetch featured products
   const { data: featuredData } = await supabase
     .from("products")
-    .select("*")
+    .select(PUBLIC_PRODUCT_COLUMNS)
     .eq("status", "published")
     .eq("featured", true)
     .order("created_at", { ascending: false })
@@ -28,7 +33,7 @@ export default async function Home() {
   // Fetch new arrivals
   const { data: newArrivalData } = await supabase
     .from("products")
-    .select("*")
+    .select(PUBLIC_PRODUCT_COLUMNS)
     .eq("status", "published")
     .eq("newArrival", true)
     .order("created_at", { ascending: false })
@@ -74,35 +79,27 @@ export default async function Home() {
     };
   });
 
-  const formatProduct = (row: any): Product => ({
-    id: row.id,
-    name: row.name,
-    slug: row.slug,
-    description: row.description,
-    price: Number(row.price),
-    category: row.category,
-    sizes: row.sizes || [],
-    colors: row.colors || [],
-    images: row.images || [],
-    material: row.material,
-    featured: row.featured,
-    newArrival: row.newArrival,
-    createdAt: row.createdAt || row.created_at,
-  });
-
-  const featuredProducts: Product[] = (featuredData || []).map(formatProduct);
-  const newArrivalProducts: Product[] = (newArrivalData || []).map(formatProduct);
-  const bestSellerProducts: Product[] = (bestSellerData || []).map(formatProduct);
+  const featuredProducts: Product[] = (featuredData || []).map((row) =>
+    formatPublicProduct(row as PublicProductRow)
+  );
+  const newArrivalProducts: Product[] = (newArrivalData || []).map((row) =>
+    formatPublicProduct(row as PublicProductRow)
+  );
+  const bestSellerProducts: Product[] = (bestSellerData || []).map((row) =>
+    formatPublicProduct(row as PublicProductRow)
+  );
 
   let heroProducts = featuredProducts.slice(0, 3);
   if (heroProducts.length === 0) {
     const { data: anyData } = await supabase
       .from("products")
-      .select("*")
+      .select(PUBLIC_PRODUCT_COLUMNS)
       .eq("status", "published")
       .order("created_at", { ascending: false })
       .limit(3);
-    heroProducts = (anyData || []).map(formatProduct);
+    heroProducts = (anyData || []).map((row) =>
+      formatPublicProduct(row as PublicProductRow)
+    );
   }
 
   return (

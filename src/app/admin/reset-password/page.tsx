@@ -60,9 +60,9 @@ function ResetPasswordForm() {
         return;
       }
 
-      // 3. Check for existing active recovery session
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
+      // 3. Check for existing active recovery session (verified with Auth server)
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
         if (isMounted) {
           setPageState("ready");
         }
@@ -80,8 +80,8 @@ function ResetPasswordForm() {
       // 5. If after a brief delay no valid session was detected, mark as invalid
       const timer = setTimeout(async () => {
         if (!isMounted) return;
-        const { data: { session: currentSession } } = await supabase.auth.getSession();
-        if (!currentSession) {
+        const { data: { user: currentUser } } = await supabase.auth.getUser();
+        if (!currentUser) {
           setPageState("invalid_link");
           setStatusMessage("No active password recovery session found. Please request a new reset link.");
         }

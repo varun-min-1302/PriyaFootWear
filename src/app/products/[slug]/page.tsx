@@ -2,6 +2,11 @@ import { createClient } from "@/lib/supabase/server";
 import ProductDetailClient from "./ProductDetailClient";
 import { Product } from "@/types/product";
 import { notFound } from "next/navigation";
+import {
+  PUBLIC_PRODUCT_COLUMNS,
+  formatPublicProduct,
+  type PublicProductRow,
+} from "@/lib/security/publicQueries";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -15,6 +20,7 @@ export async function generateMetadata({ params }: PageProps) {
     .from("products")
     .select("name, description, images")
     .eq("slug", slug)
+    .eq("status", "published")
     .single();
 
   if (!product) {
@@ -44,43 +50,31 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const supabase = await createClient();
 
-  // Fetch product by slug
+  // Fetch published product by slug only
   const { data, error } = await supabase
     .from("products")
-    .select("*")
+    .select(PUBLIC_PRODUCT_COLUMNS)
     .eq("slug", slug)
+    .eq("status", "published")
     .single();
 
   if (error || !data) {
     notFound();
   }
 
-  // Fetch related products
+  // Fetch published related products
   const { data: relatedData } = await supabase
     .from("products")
-    .select("*")
+    .select(PUBLIC_PRODUCT_COLUMNS)
+    .eq("status", "published")
     .eq("category", data.category)
     .neq("id", data.id)
     .limit(3);
 
-  const formatProduct = (row:   any): Product => ({
-    id: row.id,
-    name: row.name,
-    slug: row.slug,
-    description: row.description,
-    price: Number(row.price),
-    category: row.category,
-    sizes: row.sizes || [],
-    colors: row.colors || [],
-    images: row.images || [],
-    material: row.material,
-    featured: row.featured,
-    newArrival: row.newArrival,
-    createdAt: row.createdAt || row.created_at,
-  });
-
-  const product: Product = formatProduct(data);
-  const relatedProducts: Product[] = (relatedData || []).map(formatProduct);
+  const product: Product = formatPublicProduct(data as PublicProductRow);
+  const relatedProducts: Product[] = (relatedData || []).map((row) =>
+    formatPublicProduct(row as PublicProductRow)
+  );
 
   return <ProductDetailClient product={product} relatedProducts={relatedProducts} />;
 }

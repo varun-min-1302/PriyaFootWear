@@ -3,6 +3,11 @@ import { parseSearchQuery } from "./queryParser";
 import { rankProducts } from "./relevanceRanker";
 import { ParsedSearchQuery, SearchResult, SearchSuggestion } from "./types";
 import { createClient } from "@/lib/supabase/client";
+import {
+  PUBLIC_PRODUCT_COLUMNS,
+  formatPublicProduct,
+  type PublicProductRow,
+} from "@/lib/security/publicQueries";
 
 export const CURATED_SEARCH_SUGGESTIONS: SearchSuggestion[] = [
   { label: "Comfortable slippers for daily use under ₹400", query: "Comfortable slippers for daily use under 400", tag: "Daily Wear" },
@@ -33,7 +38,7 @@ export async function executeNaturalSearch(
       const supabase = createClient();
       let dbQuery = supabase
         .from("products")
-        .select("*")
+        .select(PUBLIC_PRODUCT_COLUMNS)
         .eq("status", "published");
 
       // Apply initial database level filters when definite
@@ -47,26 +52,9 @@ export async function executeNaturalSearch(
       const { data, error } = await dbQuery;
 
       if (!error && data) {
-        products = data.map((row: any) => ({
-          id: row.id,
-          name: row.name,
-          slug: row.slug,
-          description: row.description,
-          price: Number(row.price),
-          category: row.category,
-          sizes: row.sizes || [],
-          colors: row.colors || [],
-          images: row.images || [],
-          material: row.material,
-          featured: Boolean(row.featured),
-          newArrival: Boolean(row.newArrival),
-          original_price: row.original_price ? Number(row.original_price) : undefined,
-          enquiry_count: row.enquiry_count,
-          share_count: row.share_count,
-          view_count: row.view_count,
-          status: row.status,
-          createdAt: row.createdAt || row.created_at,
-        }));
+        products = data.map((row) =>
+          formatPublicProduct(row as PublicProductRow)
+        );
       }
     } catch (e) {
       console.error("Natural search database fallback error:", e);

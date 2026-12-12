@@ -200,7 +200,7 @@ export const seedProducts: Product[] = [
     sizes: ["7", "8", "9", "10", "11"],
     colors: ["Grey/Blue", "Red/Black"],
     images: [
-      "http://assets.myntassets.com/assets/images/2025/DECEMBER/19/fhCwu2RH_c0162f619afd4eba81a336c38b569327.jpg"
+      "https://assets.myntassets.com/assets/images/2025/DECEMBER/19/fhCwu2RH_c0162f619afd4eba81a336c38b569327.jpg"
     ],
     material: "Soft Fabric Strap, Contoured Foam sole",
     featured: false,
@@ -217,7 +217,7 @@ export const seedProducts: Product[] = [
     sizes: ["6", "7", "8", "9", "10", "11"],
     colors: ["Tan", "Navy"],
     images: [
-      "http://assets.myntassets.com/assets/images/2025/JUNE/7/RIdRfqEv_109fc9f6a2e24fa5ba143e8b3b342351.jpg"
+      "https://assets.myntassets.com/assets/images/2025/JUNE/7/RIdRfqEv_109fc9f6a2e24fa5ba143e8b3b342351.jpg"
     ],
     material: "Cork Footbed style PU sole, Synthetic leather strap",
     featured: true,

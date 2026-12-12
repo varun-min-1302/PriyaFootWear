@@ -1,21 +1,45 @@
 import { createClient } from "@/lib/supabase/server";
-import { TrendingUp, Users, Share2, MessageSquare, ArrowLeft } from "lucide-react";
+import {
+  verifyAdminSession,
+  UnauthorizedError,
+  ForbiddenError,
+} from "@/lib/security/adminAuth";
+import { TrendingUp, Users, Share2, MessageSquare, ArrowLeft, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export default async function AnalyticsDashboard() {
   const supabase = await createClient();
 
-  // Check auth
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) {
-    return (
-      <div className="pt-32 text-center text-muted-foreground font-semibold">
-        Access Denied. Please login to the admin panel.
-      </div>
-    );
+  try {
+    await verifyAdminSession(supabase);
+  } catch (err) {
+    if (err instanceof UnauthorizedError) {
+      redirect("/admin");
+    }
+    if (err instanceof ForbiddenError) {
+      return (
+        <div className="pt-32 pb-20 px-4 text-center max-w-md mx-auto space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center mx-auto text-red-600">
+            <ShieldAlert className="h-6 w-6" />
+          </div>
+          <h1 className="font-serif font-bold text-2xl text-foreground">Access Denied</h1>
+          <p className="text-sm text-muted-foreground">
+            Your account does not have administrator privileges to view store analytics.
+          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-foreground text-background text-xs font-semibold uppercase tracking-wider"
+          >
+            Return to Storefront
+          </Link>
+        </div>
+      );
+    }
+    redirect("/admin");
   }
 
   // Fetch products and aggregate stats
@@ -28,10 +52,10 @@ export default async function AnalyticsDashboard() {
   const totalShares = products?.reduce((acc, p) => acc + (p.share_count || 0), 0) || 0;
   const totalEnquiries = products?.reduce((acc, p) => acc + (p.enquiry_count || 0), 0) || 0;
 
-  // Top 5 products by views
   const topViewed = (products || []).slice(0, 5);
-  // Top 5 by enquiries
-  const topEnquired = [...(products || [])].sort((a, b) => (b.enquiry_count || 0) - (a.enquiry_count || 0)).slice(0, 5);
+  const topEnquired = [...(products || [])]
+    .sort((a, b) => (b.enquiry_count || 0) - (a.enquiry_count || 0))
+    .slice(0, 5);
 
   return (
     <div className="pt-24 bg-background min-h-screen">
@@ -40,8 +64,12 @@ export default async function AnalyticsDashboard() {
           <div className="flex items-center gap-3">
             <TrendingUp className="h-8 w-8 text-foreground" />
             <div>
-              <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">Analytics Dashboard</h1>
-              <p className="text-xs text-muted-foreground font-medium">Real-time performance metrics and customer engagement tracking.</p>
+              <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">
+                Analytics Dashboard
+              </h1>
+              <p className="text-xs text-muted-foreground font-medium">
+                Real-time performance metrics and customer engagement tracking.
+              </p>
             </div>
           </div>
           <Link
@@ -57,7 +85,9 @@ export default async function AnalyticsDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="p-6 rounded-2xl bg-card border border-border/80 flex items-center justify-between shadow-xs">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Total Views</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Total Views
+              </span>
               <p className="text-3xl font-black mt-1 text-foreground">{totalViews}</p>
             </div>
             <div className="p-3.5 rounded-xl bg-secondary text-foreground">
@@ -66,7 +96,9 @@ export default async function AnalyticsDashboard() {
           </div>
           <div className="p-6 rounded-2xl bg-card border border-border/80 flex items-center justify-between shadow-xs">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">WhatsApp Enquiries</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                WhatsApp Enquiries
+              </span>
               <p className="text-3xl font-black mt-1 text-[#2E7D32]">{totalEnquiries}</p>
             </div>
             <div className="p-3.5 rounded-xl bg-[#EAF5EC] text-[#2E7D32]">
@@ -75,7 +107,9 @@ export default async function AnalyticsDashboard() {
           </div>
           <div className="p-6 rounded-2xl bg-card border border-border/80 flex items-center justify-between shadow-xs">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Total Shares</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                Total Shares
+              </span>
               <p className="text-3xl font-black mt-1 text-foreground">{totalShares}</p>
             </div>
             <div className="p-3.5 rounded-xl bg-secondary text-foreground">
@@ -86,10 +120,11 @@ export default async function AnalyticsDashboard() {
 
         {/* Top Products */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Top Viewed */}
           <div className="bg-card border border-border/80 rounded-2xl overflow-hidden shadow-xs">
             <div className="px-6 py-5 border-b border-border/60">
-              <h3 className="font-serif font-bold text-base text-foreground tracking-wide">Most Viewed Footwear</h3>
+              <h3 className="font-serif font-bold text-base text-foreground tracking-wide">
+                Most Viewed Footwear
+              </h3>
             </div>
             <div className="divide-y divide-border/40">
               {topViewed.map((p, idx) => (
@@ -97,7 +132,13 @@ export default async function AnalyticsDashboard() {
                   <div className="flex items-center gap-4">
                     <span className="text-lg font-bold text-muted-foreground/40 w-6">{idx + 1}</span>
                     <div className="relative w-12 h-12 rounded-xl bg-secondary overflow-hidden border border-border/60 shrink-0">
-                      <Image src={p.images?.[0] || "/placeholder.jpg"} alt={p.name} fill className="object-contain p-1" sizes="48px" />
+                      <Image
+                        src={p.images?.[0] || "/placeholder.jpg"}
+                        alt={p.name}
+                        fill
+                        className="object-contain p-1"
+                        sizes="48px"
+                      />
                     </div>
                     <p className="font-bold text-sm text-foreground line-clamp-1">{p.name}</p>
                   </div>
@@ -110,10 +151,11 @@ export default async function AnalyticsDashboard() {
             </div>
           </div>
 
-          {/* Top Enquired */}
           <div className="bg-card border border-border/80 rounded-2xl overflow-hidden shadow-xs">
             <div className="px-6 py-5 border-b border-border/60">
-              <h3 className="font-serif font-bold text-base text-foreground tracking-wide">Highest Conversion (Enquiries)</h3>
+              <h3 className="font-serif font-bold text-base text-foreground tracking-wide">
+                Highest Conversion (Enquiries)
+              </h3>
             </div>
             <div className="divide-y divide-border/40">
               {topEnquired.map((p, idx) => (
@@ -121,7 +163,13 @@ export default async function AnalyticsDashboard() {
                   <div className="flex items-center gap-4">
                     <span className="text-lg font-bold text-muted-foreground/40 w-6">{idx + 1}</span>
                     <div className="relative w-12 h-12 rounded-xl bg-secondary overflow-hidden border border-border/60 shrink-0">
-                      <Image src={p.images?.[0] || "/placeholder.jpg"} alt={p.name} fill className="object-contain p-1" sizes="48px" />
+                      <Image
+                        src={p.images?.[0] || "/placeholder.jpg"}
+                        alt={p.name}
+                        fill
+                        className="object-contain p-1"
+                        sizes="48px"
+                      />
                     </div>
                     <p className="font-bold text-sm text-foreground line-clamp-1">{p.name}</p>
                   </div>

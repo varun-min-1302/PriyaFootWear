@@ -15,7 +15,7 @@ export async function proxy(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value));
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           supabaseResponse = NextResponse.next({
             request,
           });
@@ -32,21 +32,19 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // We no longer redirect to /admin/login because /admin handles its own login state.
-  // The AdminDashboard component renders the login form if !isLoggedIn.
+  const pathname = request.nextUrl.pathname;
+
+  // Protect nested admin subroutes (such as /admin/analytics) from direct unauthenticated access.
+  // /admin, /admin/forgot-password, and /admin/reset-password handle unauthenticated login/recovery UI.
+  if (pathname.startsWith("/admin/analytics") && !user) {
+    return NextResponse.redirect(new URL("/admin", request.url));
+  }
 
   return supabaseResponse;
 }
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * Feel free to modify this pattern to include more paths.
-     */
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

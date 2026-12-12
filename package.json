@@ -7,21 +7,20 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx src/lib/search/__tests__/search.test.ts"
+    "test": "tsx src/lib/search/__tests__/search.test.ts && tsx src/lib/security/__tests__/security.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
-    "@imgly/background-removal-node": "^1.4.5",
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.106.2",
     "framer-motion": "^12.40.0",
     "gsap": "^3.15.0",
     "lucide-react": "^1.17.0",
-    "next": "16.2.6",
+    "next": "^16.5.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.76.1",
-    "zod": "^4.4.3",
+    "zod": "^4.6.7",
     "zustand": "^5.0.14"
   },
   "devDependencies": {
@@ -30,7 +29,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "^16.5.1",
     "playwright": "^1.62.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",

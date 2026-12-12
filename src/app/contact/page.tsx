@@ -20,6 +20,7 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [whatsappHref, setWhatsappHref] = useState("https://wa.me/918374284265");
 
   const {
     register,
@@ -36,14 +37,16 @@ export default function ContactPage() {
   });
 
   const onSubmit = async (data: ContactFormValues) => {
-    // Mock API submission lag
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    console.log("Contact form submitted successfully:", data);
+    const formattedMessage = `Hi Priya Foot Wear,\n\nName: ${data.name.trim()}\nPhone: ${data.phone.trim()}\nInquiry: ${data.message.trim()}`;
+    const targetUrl = `https://wa.me/918374284265?text=${encodeURIComponent(formattedMessage)}`;
+    setWhatsappHref(targetUrl);
+
+    if (typeof window !== "undefined") {
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
+
     setIsSubmitted(true);
     reset();
-    
-    // Automatically close success message after 5 seconds
-    setTimeout(() => setIsSubmitted(false), 5000);
   };
 
   return (
@@ -77,17 +80,27 @@ export default function ContactPage() {
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-serif font-bold text-lg text-foreground">Inquiry Sent Successfully!</h3>
+                <h3 className="font-serif font-bold text-lg text-foreground">WhatsApp Inquiry Ready</h3>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                  Thank you for contacting Priya Foot Wear. Our customer support staff will call or message you shortly.
+                  Your message has been prepared for our store specialists on WhatsApp. Click below if the chat window did not open automatically.
                 </p>
               </div>
-              <button
-                onClick={() => setIsSubmitted(false)}
-                className="py-2.5 px-6 rounded-xl bg-foreground text-background font-semibold text-xs uppercase tracking-wider cursor-pointer"
-              >
-                Send New Message
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2.5 px-6 rounded-xl bg-emerald-600 text-white font-semibold text-xs uppercase tracking-wider hover:bg-emerald-500 transition-colors"
+                >
+                  Open WhatsApp Chat
+                </a>
+                <button
+                  onClick={() => setIsSubmitted(false)}
+                  className="py-2.5 px-6 rounded-xl bg-foreground text-background font-semibold text-xs uppercase tracking-wider cursor-pointer"
+                >
+                  Send New Message
+                </button>
+              </div>
             </motion.div>
           )}
 

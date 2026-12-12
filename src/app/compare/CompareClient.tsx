@@ -7,6 +7,11 @@ import { Product } from "@/types/product";
 import { Loader2, ArrowLeftRight, X, ChevronRight, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  PUBLIC_PRODUCT_COLUMNS,
+  formatPublicProduct,
+  type PublicProductRow,
+} from "@/lib/security/publicQueries";
 
 export default function CompareClient() {
   const { compareList, toggleCompare } = useCustomerExperience();
@@ -24,30 +29,14 @@ export default function CompareClient() {
         const supabase = createClient();
         const { data, error } = await supabase
           .from("products")
-          .select("*")
+          .select(PUBLIC_PRODUCT_COLUMNS)
+          .eq("status", "published")
           .in("id", compareList);
 
         if (!error && data) {
-          const formatted: Product[] = data.map((row) => ({
-            id: row.id,
-            name: row.name,
-            slug: row.slug,
-            description: row.description,
-            price: Number(row.price),
-            category: row.category as any,
-            sizes: row.sizes || [],
-            colors: row.colors || [],
-            images: row.images || [],
-            material: row.material,
-            featured: row.featured,
-            newArrival: row.newArrival,
-            original_price: row.original_price ? Number(row.original_price) : undefined,
-            enquiry_count: row.enquiry_count,
-            share_count: row.share_count,
-            view_count: row.view_count,
-            status: row.status as any,
-            createdAt: row.createdAt || row.created_at,
-          }));
+          const formatted: Product[] = data.map((row) =>
+            formatPublicProduct(row as PublicProductRow)
+          );
           const ordered = compareList
             .map((id) => formatted.find((p) => p.id === id))
             .filter(Boolean) as Product[];

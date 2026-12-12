@@ -2,73 +2,82 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { Product } from "@/types/product";
+import { uuidSchema } from "@/lib/security/productValidation";
+import { checkRateLimit } from "@/lib/security/rateLimiter";
+import {
+  PUBLIC_PRODUCT_COLUMNS,
+  formatPublicProduct,
+  type PublicProductRow,
+} from "@/lib/security/publicQueries";
+
+type AnalyticsMetric = "view" | "share" | "enquiry";
 
 export async function getProductsByIds(ids: string[]): Promise<Product[]> {
-  if (!ids || ids.length === 0) return [];
+  if (!Array.isArray(ids) || ids.length === 0) return [];
+
+  const validIds = ids
+    .slice(0, 50)
+    .filter((id) => uuidSchema.safeParse(id).success);
+
+  if (validIds.length === 0) return [];
 
   const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("products")
-    .select("*")
-    .in("id", ids);
+    .select(PUBLIC_PRODUCT_COLUMNS)
+    .eq("status", "published")
+    .in("id", validIds);
 
   if (error) {
-    console.error("Error fetching products by ids:", (error as Error).message);
+    console.error("[catalog:getProductsByIds] Query failed:", error.code || "ERR");
     return [];
   }
 
-  return (data || []).map((row) => ({
-    id: row.id,
-    name: row.name,
-    slug: row.slug,
-    description: row.description,
-    price: Number(row.price),
-    category: row.category as any,
-    sizes: row.sizes || [],
-    colors: row.colors || [],
-    images: row.images || [],
-    material: row.material,
-    featured: row.featured,
-    newArrival: row.newArrival,
-    original_price: row.original_price ? Number(row.original_price) : undefined,
-    enquiry_count: row.enquiry_count,
-    share_count: row.share_count,
-    view_count: row.view_count,
-    status: row.status as any,
-    createdAt: row.createdAt || row.created_at,
-  }));
+  return (data || []).map((row) => formatPublicProduct(row as PublicProductRow));
+}
+
+async function recordMetric(id: string, metric: AnalyticsMetric) {
+  const parsed = uuidSchema.safeParse(id);
+  if (!parsed.success) return;
+
+  // Throttle repeated increments per product/metric within 30s window
+  const allowed = checkRateLimit(`metric:${metric}:${parsed.data}`, 10, 30_000);
+  if (!allowed) return;
+
+  const supabase = await createClient();
+
+  // Verify the target product is published before incrementing metrics
+  const { data: publishedProduct } = await supabase
+    .from("products")
+    .select("id")
+    .eq("id", parsed.data)
+    .eq("status", "published")
+    .maybeSingle();
+
+  if (!publishedProduct?.id) return;
+
+  // Atomic increment via SECURITY DEFINER RPC (see v3_security_migration.sql).
+  // Fails silently if the RPC migration has not yet been applied in Supabase,
+  // avoiding insecure direct anon UPDATE permissions on public.products.
+  const { error } = await supabase.rpc("increment_product_metric", {
+    p_product_id: parsed.data,
+    p_metric: metric,
+  });
+
+  if (error && error.code !== "PGRST202") {
+    console.error("[analytics:recordMetric] RPC failed:", error.code || "ERR");
+  }
 }
 
 export async function recordProductView(id: string) {
-  if (!id) return;
-  const supabase = await createClient();
-  
-  // Call an RPC if it existed, but since we don't have an RPC for increment, 
-  // we must read then update. (This can have race conditions but is fine for simple view counts).
-  // A better way is using a Supabase Postgres function for atomic increment, but let's do simple read/write for now or just skip if we can't reliably increment without an RPC.
-  // Wait, we can just do this:
-  const { data } = await supabase.from("products").select("view_count").eq("id", id).single();
-  if (data) {
-    await supabase.from("products").update({ view_count: (data.view_count || 0) + 1 }).eq("id", id);
-  }
+  await recordMetric(id, "view");
 }
 
 export async function recordProductShare(id: string) {
-  if (!id) return;
-  const supabase = await createClient();
-  const { data } = await supabase.from("products").select("share_count").eq("id", id).single();
-  if (data) {
-    await supabase.from("products").update({ share_count: (data.share_count || 0) + 1 }).eq("id", id);
-  }
+  await recordMetric(id, "share");
 }
 
 export async function recordProductEnquiry(id: string) {
-  if (!id) return;
-  const supabase = await createClient();
-  const { data } = await supabase.from("products").select("enquiry_count").eq("id", id).single();
-  if (data) {
-    await supabase.from("products").update({ enquiry_count: (data.enquiry_count || 0) + 1 }).eq("id", id);
-  }
+  await recordMetric(id, "enquiry");
 }
-
