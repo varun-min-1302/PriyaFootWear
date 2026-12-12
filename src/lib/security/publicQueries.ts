@@ -5,7 +5,7 @@ import { Product } from "@/types/product";
  * Deliberately excludes internal analytics counters (view_count, share_count, enquiry_count).
  */
 export const PUBLIC_PRODUCT_COLUMNS =
-  "id, name, slug, description, price, original_price, category, sizes, colors, images, material, featured, newArrival, status, created_at";
+  "id, name, slug, description, price, category, sizes, colors, images, material, featured, newArrival, status, created_at";
 
 export interface PublicProductRow {
   id: string;
